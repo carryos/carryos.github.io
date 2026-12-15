@@ -16,5 +16,5 @@ window.CARRYOS = {
   // AdSense > Reklamlar > Reklam birimleri'nden oluşturduğun "Görüntülü reklam" birimlerinin
   // sayısal ID'lerini buraya yapıştır. Boş bırakılan alan gösterilmez (otomatik reklamlar yine çalışır).
   adSlots:     { a: "", b: "", c: "" },
-  adblockWall: true                         // false yaparsan "reklam engelleyici" uyarısı kapanır
+  adblockWall: false                        // false yaparsan "reklam engelleyici" uyarısı kapanır
 };
