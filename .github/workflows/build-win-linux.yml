@@ -75,7 +75,7 @@ jobs:
           path: CarryOS-Writer-Linux-x86_64.AppImage
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/tags/latest'
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/tags/latest'
     needs: [windows, linux]
     runs-on: ubuntu-latest
     steps:
