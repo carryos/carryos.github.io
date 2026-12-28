@@ -74,35 +74,31 @@ jobs:
           path: CarryOS-Writer-Linux-x86_64.AppImage
 
   macos:
-    strategy:
-      matrix:
-        include:
-          - runner: macos-14        # Apple Silicon (M1/M2/M3/M4)
-            arch: arm64
-          - runner: macos-15-intel  # Intel Macs
-            arch: x86_64
-    runs-on: ${{ matrix.runner }}
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python set_version.py
-      - run: python -m py_compile carryos_writer.py
-      - run: pip install pyinstaller certifi pillow
-      - run: python make_icon.py
-      - run: pyinstaller --windowed --icon icon.png --name "CarryOS Writer" --osx-bundle-identifier org.carryos.writer carryos_writer.py
+      - name: Install Python 3.12 universal2
+        run: |
+          BASE="https://www.python.org"
+          PATH_PKG="/ftp/python/3.12.8/python-3.12.8-macos11.pkg"
+          curl -fsSL "${BASE}${PATH_PKG}" -o python.pkg
+          sudo installer -pkg python.pkg -target /
+          /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 -m pip install --upgrade pip pyinstaller certifi pillow
+      - run: /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 set_version.py
+      - run: /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 -m py_compile carryos_writer.py
+      - run: /Library/Frameworks/Python.framework/Versions/3.12/bin/python3 make_icon.py
+      - run: /Library/Frameworks/Python.framework/Versions/3.12/bin/pyinstaller --windowed --target-arch universal2 --icon icon.png --name "CarryOS Writer" --osx-bundle-identifier org.carryos.writer carryos_writer.py
       - name: Build DMG
         run: |
           mkdir dmg
           cp -R "dist/CarryOS Writer.app" dmg/
           ln -s /Applications dmg/Applications
-          hdiutil create -volname "CarryOS Writer" -srcfolder dmg -ov -format UDZO "CarryOS-Writer-macOS-${{ matrix.arch }}.dmg"
+          hdiutil create -volname "CarryOS Writer" -srcfolder dmg -ov -format UDZO "CarryOS-Writer-macOS-universal2.dmg"
       - uses: actions/upload-artifact@v4
         with:
-          name: CarryOS-Writer-macOS-${{ matrix.arch }}
-          path: CarryOS-Writer-macOS-${{ matrix.arch }}.dmg
-
+          name: CarryOS-Writer-macOS-universal2
+          path: CarryOS-Writer-macOS-universal2.dmg
+          
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [windows, linux, macos]
