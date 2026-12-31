@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://carryos.github.io/sitemap.xml
