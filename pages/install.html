@@ -28,6 +28,9 @@
 <p>You need a USB stick of at least 16 GB; USB 3.0 or newer is recommended. Writing erases everything on it, so copy your files elsewhere first.</p>
 <h2>Easiest: CarryOS Writer</h2>
 <p>Download CarryOS Writer for Windows or Linux from <a href="https://github.com/carryos/carryos.github.io/releases/latest">GitHub Releases</a>. It lists only USB drives, streams the image straight to the stick, then reads it back and checks the SHA-256. The app is not code-signed yet: if Windows SmartScreen warns you, choose More info, then Run anyway.</p>
+<figure><a href="../assets/img/carryos-writer.png"><img src="../assets/img/carryos-writer.png" width="802" height="765" loading="lazy" alt="CarryOS Writer start screen showing CarryOS 1.0"></a><figcaption>CarryOS Writer v1.2.0 start screen.</figcaption></figure>
+<figure><a href="../assets/img/carryos-writer-usb.png"><img src="../assets/img/carryos-writer-usb.png" width="802" height="765" loading="lazy" alt="USB drive selection"></a><figcaption>USB drive selection</figcaption></figure>
+<figure><a href="../assets/img/carryos-writer-write.png"><img src="../assets/img/carryos-writer-write.png" width="802" height="765" loading="lazy" alt="Writing progress"></a><figcaption>Writing progress</figcaption></figure>
 <p>The macOS build is paused. On macOS you can run <code>python3 writer/carryos_writer.py</code> from the repository, or write the image yourself.</p>
 <h2>Manual way</h2>
 <p>Download <a href="https://www.archive.org/download/carryos.img/carryos.img.gz">carryos.img.gz</a> from archive.org and unpack it. The unpacked <code>carryos.img</code> should have this SHA-256:</p>

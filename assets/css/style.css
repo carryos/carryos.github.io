@@ -420,3 +420,14 @@ body.doc{color:var(--bone);font:400 17px/1.7 var(--sans);margin:0}
 @media(max-width:760px){.doc .langs div{right:auto;left:0}}
 
 .cmp{overflow-x:auto}.cmp table{border-collapse:collapse;min-width:620px;font-size:.9em}.cmp th,.cmp td{border:1px solid rgba(128,128,128,.35);padding:.5em .7em;text-align:left;vertical-align:top}
+
+/* CarryOS Writer vitrini ve ekran görüntüleri */
+.writer .split>*{min-width:0;margin:0}
+.writer-shots img,.doc figure img{display:block;width:100%;height:auto;border:1px solid var(--line2);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.writer-shots>div{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.writer-shots figcaption{margin-top:14px}
+.writer ul{padding-left:1.2em;margin:22px 0 28px;line-height:1.7;color:var(--muted)}
+.writer .cta{display:flex;flex-wrap:wrap;gap:12px}
+.doc figure{margin:20px 0;max-width:560px}
+.doc figcaption{margin-top:10px;color:var(--muted);font-size:.9rem}
+@media (max-width:860px){.writer .split{grid-template-columns:minmax(0,1fr)}.writer-shots{order:2}}

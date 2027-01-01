@@ -28,6 +28,9 @@
 <p>Du brauchst einen USB-Stick mit mindestens 16 GB; empfohlen wird USB 3.0 oder neuer. Beim Schreiben wird alles darauf gelöscht, sichere deine Dateien also vorher woanders.</p>
 <h2>Am einfachsten: CarryOS Writer</h2>
 <p>Lade CarryOS Writer für Windows oder Linux von <a href="https://github.com/carryos/carryos.github.io/releases/latest">GitHub Releases</a> herunter. Er listet nur USB-Laufwerke auf, schreibt das Image direkt auf den Stick, liest es danach zurück und prüft die SHA-256-Summe. Die App ist noch nicht code-signiert: Wenn Windows SmartScreen warnt, wähle „Weitere Informationen“ und dann „Trotzdem ausführen“.</p>
+<figure><a href="../../assets/img/carryos-writer.png"><img src="../../assets/img/carryos-writer.png" width="802" height="765" loading="lazy" alt="Startbildschirm von CarryOS Writer mit CarryOS 1.0"></a><figcaption>Startbildschirm von CarryOS Writer v1.2.0.</figcaption></figure>
+<figure><a href="../../assets/img/carryos-writer-usb.png"><img src="../../assets/img/carryos-writer-usb.png" width="802" height="765" loading="lazy" alt="Auswahl des USB-Sticks"></a><figcaption>Auswahl des USB-Sticks</figcaption></figure>
+<figure><a href="../../assets/img/carryos-writer-write.png"><img src="../../assets/img/carryos-writer-write.png" width="802" height="765" loading="lazy" alt="Schreibfortschritt"></a><figcaption>Schreibfortschritt</figcaption></figure>
 <p>Der macOS-Build ist pausiert. Unter macOS kannst du <code>python3 writer/carryos_writer.py</code> aus dem Repository starten oder das Image selbst schreiben.</p>
 <h2>Manuell</h2>
 <p>Lade <a href="https://www.archive.org/download/carryos.img/carryos.img.gz">carryos.img.gz</a> von archive.org herunter und entpacke die Datei. Die entpackte <code>carryos.img</code> sollte diese SHA-256-Summe haben:</p>

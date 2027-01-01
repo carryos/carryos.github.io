@@ -27,6 +27,9 @@
 <main class="with-side"><aside><nav aria-label="Guide"><a href="guide.html">Genel bakış</a><a aria-current="page" href="install.html">Kurulum</a><a href="first-steps.html">İlk adımlar</a><a href="encryption.html">Şifreleme</a><a href="troubleshooting.html">Sorun giderme</a><a href="faq.html">SSS</a></nav></aside><article><h1>CarryOS'u USB belleğe kurma</h1><p>En az 16 GB bir bellek gerekir; USB 3.0 önerilir. Yazma işlemi bellekteki her şeyi siler.</p>
 <h2>En kolayı: CarryOS Writer</h2>
 <p>Windows ya da Linux uygulamasını <a href="https://github.com/carryos/carryos.github.io/releases/latest">GitHub Releases</a> sayfasından indir. Yalnızca USB sürücüleri listeler, imajı doğrudan belleğe yazar ve geri okuyup SHA-256 ile doğrular. SmartScreen uyarırsa "Daha fazla bilgi", sonra "Yine de çalıştır" de.</p>
+<figure><a href="../../assets/img/carryos-writer.png"><img src="../../assets/img/carryos-writer.png" width="802" height="765" loading="lazy" alt="CarryOS 1.0’ı gösteren CarryOS Writer başlangıç ekranı"></a><figcaption>CarryOS Writer v1.2.0 başlangıç ekranı.</figcaption></figure>
+<figure><a href="../../assets/img/carryos-writer-usb.png"><img src="../../assets/img/carryos-writer-usb.png" width="802" height="765" loading="lazy" alt="USB bellek seçimi"></a><figcaption>USB bellek seçimi</figcaption></figure>
+<figure><a href="../../assets/img/carryos-writer-write.png"><img src="../../assets/img/carryos-writer-write.png" width="802" height="765" loading="lazy" alt="Yazma ilerlemesi"></a><figcaption>Yazma ilerlemesi</figcaption></figure>
 <p>macOS derlemesi duraklatıldı. Depodan <code>python3 writer/carryos_writer.py</code> çalıştırabilirsin.</p>
 <h2>Elle kurulum</h2>
 <p><a href="https://www.archive.org/download/carryos.img/carryos.img.gz">carryos.img.gz</a> dosyasını indir ve aç. Açılmış <code>carryos.img</code> dosyasının SHA-256 değeri şu olmalı:</p>

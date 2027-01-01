@@ -1,10 +1,3 @@
-> [!WARNING]
-> **🇹🇷 Önizleme sürümü: sihirbaz uyarıları hakkında**
-> CarryOS henüz önizleme (v1.0) aşamasında. Bu yüzden sihirbazda zaman zaman **yanlış alarm (false positive)** niteliğinde uyarılar çıkabiliyor. Her donanımda sorunsuz çalışacağı da henüz garanti değil. Emin olmadığın bir uyarı görürsen devam etmeden [Issues](https://github.com/carryos/carryos.github.io/issues) sayfasından uyarının metniyle birlikte bildir. Şüphe duyanlar ya da mevcut indirmeyi kullanmak istemeyenler imajı **[archive.org üzerinden](https://archive.org/download/carryos.img)** indirebilir.
->
-> **🇬🇧 Preview release: about wizard warnings**
-> CarryOS is still in preview (v1.0). Because of this, the wizard may sometimes show warnings that are **false positives**. Smooth operation on every piece of hardware isn't guaranteed yet either. If you see a warning you're unsure about, stop and report it with its exact text on the [Issues](https://github.com/carryos/carryos.github.io/issues) page. If you have doubts or prefer not to use the main download, you can get the image **[from archive.org](https://archive.org/download/carryos.img)**.
-
 <div align="center">
 
 <img src="assets/img/logo.png" alt="CarryOS" width="160">
@@ -21,7 +14,7 @@ A portable, encrypted Linux based on Debian 13 that fits on a USB stick.
 [**📝 Sürüm notları / Releases**](https://github.com/carryos/carryos.github.io/releases) ·
 [**🐞 Sorun bildir / Report an issue**](https://github.com/carryos/carryos.github.io/issues)
 
-![Durum](https://img.shields.io/badge/durum-önizleme%20v1.0-orange)
+![Durum](https://img.shields.io/badge/CarryOS-1.0%20önizleme-orange)
 ![Taban](https://img.shields.io/badge/taban-Debian%2013-a81d33)
 ![Masaüstü](https://img.shields.io/badge/masaüstü-MATE-87e64b)
 ![Şifreleme](https://img.shields.io/badge/ev-LUKS2-blue)
@@ -29,6 +22,40 @@ A portable, encrypted Linux based on Debian 13 that fits on a USB stick.
 </div>
 
 ---
+
+## ✍️ CarryOS Writer v1.2.0
+
+<p align="center"><a href="https://github.com/carryos/carryos.github.io/releases/latest"><img src="assets/img/carryos-writer.png" alt="CarryOS Writer start screen" width="480"></a></p>
+
+- 4 adımlı sihirbaz / 4-step wizard: `Start → USB drive → Write → Finish`
+- Geçici imaj dosyası olmadan doğrudan USB’ye yazar / Writes straight to USB, no temporary image file
+- Yazdıktan sonra geri okuyup doğrular / Reads back and verifies after writing
+- CarryOS 1.0 (15.0 GB imaj / image), Windows & Linux
+- İsteğe bağlı, varsayılan açık anonim istatistik / Optional anonymous statistics, on by default ([privacy](https://carryos.github.io/pages/privacy.html))
+
+[**Releases**](https://github.com/carryos/carryos.github.io/releases/latest) · [**Kurulum rehberi**](https://carryos.github.io/pages/tr/install.html) · [**Install guide**](https://carryos.github.io/pages/install.html)
+
+## 🖼️ Ekran görüntüleri · Screenshots
+
+<p align="center">
+<a href="assets/img/carryos-writer-usb.png"><img src="assets/img/carryos-writer-usb.png" alt="USB drive selection" width="380"></a>
+<a href="assets/img/carryos-writer-write.png"><img src="assets/img/carryos-writer-write.png" alt="Writing progress" width="380"></a>
+</p>
+
+<!-- TODO: add desktop screenshot -->
+
+## 🔗 Bağlantılar · Links
+
+[Website](https://carryos.github.io/) · [Install](https://carryos.github.io/pages/install.html) · [Guide](https://carryos.github.io/pages/guide.html) · [Encryption](https://carryos.github.io/pages/encryption.html) · [Troubleshooting](https://carryos.github.io/pages/troubleshooting.html) · [Changelog](https://carryos.github.io/pages/changelog.html) · [Privacy](https://carryos.github.io/pages/privacy.html) · [Releases](https://github.com/carryos/carryos.github.io/releases) · [Discussions](https://github.com/carryos/carryos.github.io/discussions)
+
+---
+
+> [!WARNING]
+> **🇹🇷 Önizleme sürümü: sihirbaz uyarıları hakkında**
+> CarryOS henüz önizleme (v1.0) aşamasında. Bu yüzden sihirbazda zaman zaman **yanlış alarm (false positive)** niteliğinde uyarılar çıkabiliyor. Her donanımda sorunsuz çalışacağı da henüz garanti değil. Emin olmadığın bir uyarı görürsen devam etmeden [Issues](https://github.com/carryos/carryos.github.io/issues) sayfasından uyarının metniyle birlikte bildir. Şüphe duyanlar ya da mevcut indirmeyi kullanmak istemeyenler imajı **[archive.org üzerinden](https://archive.org/download/carryos.img)** indirebilir.
+>
+> **🇬🇧 Preview release: about wizard warnings**
+> CarryOS is still in preview (v1.0). Because of this, the wizard may sometimes show warnings that are **false positives**. Smooth operation on every piece of hardware isn't guaranteed yet either. If you see a warning you're unsure about, stop and report it with its exact text on the [Issues](https://github.com/carryos/carryos.github.io/issues) page. If you have doubts or prefer not to use the main download, you can get the image **[from archive.org](https://archive.org/download/carryos.img)**.
 
 🇹🇷 [Türkçe](#-türkçe) · 🇬🇧 [English](#-english)
 
@@ -203,8 +230,9 @@ index.html            sayfanın tamamı / the whole page
 site.webmanifest      uygulama bilgisi / app manifest
 assets/css/style.css  tüm tasarım / all styling (colors in :root)
 assets/js/config.js   bağlantılar ve sürüm bilgisi / links and version info
-assets/js/i18n.js     İngilizce çeviriler / English translations
+assets/js/i18n.js     TR, DE, ES çevirileri / translations
 assets/js/main.js     animasyonlar, dil, etkileşimler / animations, language, interactions
+writer/               CarryOS Writer kaynağı / source
 pages/                alt sayfalar (4 dil) / subpages (4 languages)
 assets/img/           logo, simgeler, görseller / logos, icons, images
 assets/fonts/         Inter + Lora (yerel / self-hosted)

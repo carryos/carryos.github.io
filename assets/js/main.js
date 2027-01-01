@@ -20,7 +20,6 @@
   if (CFG.version) $("#metaVersion").textContent = CFG.version;
   if (CFG.imageSize) $("#metaSize").textContent = CFG.imageSize;
   if (CFG.sha256) $("#metaSha").textContent = CFG.sha256;
-  $("#year").textContent = new Date().getFullYear();
 
   /* ---------- dil ---------- */
   var statementEl = $("#statement");
@@ -30,6 +29,11 @@
     $$("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n");
       el.innerHTML = l !== "en" && I18N[l][k] !== undefined ? I18N[l][k] : el.dataset.orig;
+    });
+    $$("[data-i18n-alt]").forEach(function (el) {
+      if (el.dataset.origAlt === undefined) el.dataset.origAlt = el.alt;
+      var k = el.getAttribute("data-i18n-alt");
+      el.alt = l !== "en" && I18N[l][k] !== undefined ? I18N[l][k] : el.dataset.origAlt;
     });
     document.documentElement.lang = l;
     document.title = I18N.meta[l].title;
