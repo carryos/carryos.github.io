@@ -1,0 +1,33 @@
+/* CarryOS Writer card deck */
+.wdeck{min-width:0}
+.wd-stack{display:grid;gap:18px}
+.wd-card{position:relative;background:#12161d;border:1px solid var(--line2);border-radius:18px;padding:16px;color:#ece8dc;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.wd-card header{display:flex;gap:12px;margin-bottom:14px}
+.wd-card header b{flex:none;width:32px;height:32px;border-radius:50%;background:#3d9ae0;color:#fff;display:grid;place-items:center}
+.wd-card h3{margin:3px 0 4px;font:600 1.1rem var(--disp)}
+.wd-card p{margin:0;font-size:.9rem;line-height:1.5;color:#aab0ba;min-height:3em}
+.wd-card>img,.wd-done{display:block;width:100%;height:auto;aspect-ratio:802/765;border-radius:10px}
+.wd-done{display:grid;place-content:center;justify-items:center;gap:18px;background:radial-gradient(circle,#1d3247,#12161d 70%);text-align:center}
+.wd-done img{width:84px;height:auto}
+.wd-done span{font:600 1.5rem var(--disp)}
+.wd-zoom{display:inline-block;margin-top:10px;font-size:.85rem;color:#8cc4f5}
+.wdeck.on .wd-stack{gap:0;padding-top:42px;isolation:isolate}
+.wdeck.on .wd-card{grid-area:1/1;cursor:pointer;z-index:calc(4 - var(--p));transform-origin:top center;transform:translateY(calc(var(--p)*-14px)) scale(calc(1 - var(--p)*.05));transition:transform .45s var(--ease),filter .45s;filter:brightness(calc(1 - var(--p)*.18))}
+.wdeck.on .wd-card.fly{transform:translateX(-62%) rotate(-9deg);z-index:5}
+.wd-nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.wd-nav button{font:500 .85rem var(--sans);color:var(--bone);background:none;border:1px solid var(--line2);border-radius:99px;padding:8px 14px;cursor:pointer}
+.wd-nav button[aria-current=step]{background:#3d9ae0;border-color:#3d9ae0;color:#fff}
+@media(prefers-reduced-motion:reduce){.wdeck.on .wd-card{transition:none}}
+
+/* room for the CarryOS Writer link in the top bar */
+@media(min-width:1021px){.nav{width:min(1280px,100% - 28px);gap:10px}.nav-links{gap:2px}.nav-links a{padding:8px 10px;white-space:nowrap}}
+@media(min-width:1021px) and (max-width:1240px){.nav .brand span,.nav .btn-ghost{display:none}.nav-links a{padding:8px 6px;font-size:13.5px}}
+
+/* more breathing room around the Writer section */
+#writer{padding:clamp(104px,13vw,184px) 0}
+#writer .split{gap:clamp(48px,8vw,120px)}
+#writer .h2{margin-bottom:20px}
+#writer .sub{margin:24px 0 0}
+#writer ul{margin:28px 0 40px}
+#writer li+li{margin-top:10px}
+#writer .wd-nav{margin-top:28px}

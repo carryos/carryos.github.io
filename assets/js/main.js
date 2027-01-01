@@ -68,7 +68,7 @@
 
   /* ---------- aktif menü ---------- */
   if ("IntersectionObserver" in window) {
-    var secs = ["why", "features", "how", "inside", "compat", "faq"].map(function (id) { return document.getElementById(id); });
+    var secs = ["why", "features", "how", "writer", "inside", "compat", "faq"].map(function (id) { return document.getElementById(id); });
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (e.isIntersecting) $$("a", links).forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); });

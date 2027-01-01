@@ -16,6 +16,7 @@
 <link as="font" crossorigin="" href="assets/fonts/InterDisplay-Medium.woff" rel="preload" type="font/woff"/>
 <link as="font" crossorigin="" href="assets/fonts/Inter-Regular.woff" rel="preload" type="font/woff"/>
 <link href="assets/css/style.css" rel="stylesheet"/>
+<link href="assets/css/writer.css?v=4" rel="stylesheet"/>
 <script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6968273160398959"></script>
 <noscript><style>.rv{opacity:1!important;transform:none!important;filter:none!important}.line>span{transform:none!important}.mark-lines,.wordmark{clip-path:none!important}</style></noscript>
 <link rel="canonical" href="https://carryos.github.io/">
@@ -36,6 +37,7 @@
 <span>CarryOS</span>
 </a>
 <nav aria-label="Main menu" class="nav-links" id="navLinks"><a class="guide-pill" href="pages/guide.html"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M12 6c-2-1.500-5-2-8-1v13c3-1 6-.5 8 1 2-1.500 5-2 8-1V5c-3-1-6-.5-8 1zm0 0v13"></path></svg><span data-i18n="hero.guide">Guide</span></a><a data-i18n="nav.how" href="#how">Install</a>
+<a href="#writer">CarryOS Writer</a>
 <a data-i18n="nav.why" href="#why">Idea</a>
 <a data-i18n="nav.features" href="#features">Features</a>
 <a data-i18n="nav.inside" href="#inside">Inside the USB</a>
@@ -91,6 +93,7 @@ sha256sum carryos.img
 <span class="c" data-i18n="code.c2"># write to the stick (replace sdX with your device)</span>
 sudo dd if=carryos.img of=/dev/sdX bs=4M status=progress conv=fsync</pre>
 </div><p class="warn-note rv" data-i18n="code.warn"><b>Careful:</b> replace /dev/sdX with your own USB device (check with lsblk). dd erases the entire target device.</p></div><p class="fine"><a data-i18n="how.full" href="pages/install.html">Read the full installation guide</a></p></div></section>
+<section class="sec writer" id="writer"><div class="wrap split"><div class="wdeck"><div class="wd-stack"><article class="wd-card"><header><b>1</b><div><h3>Start</h3><p>Meet the wizard and choose whether to send anonymous statistics.</p></div></header><img src="assets/img/carryos-writer.png" width="802" height="765" alt="CarryOS Writer: Start" loading="lazy" draggable="false"><a class="wd-zoom" href="assets/img/carryos-writer.png" target="_blank" rel="noopener">Enlarge</a></article><article class="wd-card"><header><b>2</b><div><h3>USB drive</h3><p>Pick your USB drive. Everything on it will be erased.</p></div></header><img src="assets/img/carryos-writer-usb.png" width="802" height="765" alt="CarryOS Writer: USB drive" loading="lazy" draggable="false"><a class="wd-zoom" href="assets/img/carryos-writer-usb.png" target="_blank" rel="noopener">Enlarge</a></article><article class="wd-card"><header><b>3</b><div><h3>Write</h3><p>Downloads and writes straight to the drive, then reads it back to verify.</p></div></header><img src="assets/img/carryos-writer-write.png" width="802" height="765" alt="CarryOS Writer: Write" loading="lazy" draggable="false"><a class="wd-zoom" href="assets/img/carryos-writer-write.png" target="_blank" rel="noopener">Enlarge</a></article><article class="wd-card"><header><b>4</b><div><h3>Finish</h3><p>Writing is done. Restart the computer and boot from the USB drive.</p></div></header><div class="wd-done"><img src="assets/img/mark-nav.png" alt=""><span></span></div></article></div><div class="wd-nav"></div></div><div><h2 data-i18n="wr.h" class="h2">CarryOS Writer</h2><p data-i18n="wr.ver" class="fine">Current version: v1.2.0 · Windows and Linux</p><p data-i18n="wr.p" class="sub">A four-step wizard that puts CarryOS on your USB drive.</p><ul><li data-i18n="wr.l1">Steps: Start → USB drive → Write → Finish</li><li data-i18n="wr.l2">Writes straight to the USB drive, without a temporary image file</li><li data-i18n="wr.l3">Reads the drive back and verifies it after writing</li><li data-i18n="wr.l4">Writes CarryOS 1.0 (15.0 GB image)</li><li data-i18n="wr.l5">Anonymous usage statistics are optional (on by default)</li></ul><div class="cta"><a class="btn btn-solid lg" data-link="download" href="https://github.com/carryos/carryos.github.io/releases/latest"><span data-i18n="wr.get">Get CarryOS Writer</span></a><a class="btn btn-ghost lg" href="pages/install.html"><span data-i18n="wr.guide">Installation guide</span></a></div></div></div></section>
 <section class="sec why" id="why">
 <div class="wrap">
 <p class="statement" data-i18n="why.text" id="statement">Computers are temporary. Your desktop isn't. CarryOS encrypts your home folder and puts it in your pocket. Wherever you boot it, that machine becomes yours.</p>
@@ -244,7 +247,6 @@ sudo dd if=carryos.img of=/dev/sdX bs=4M status=progress conv=fsync</pre>
 </div>
 </section>
 <section class="sec" id="guides"><div class="wrap narrow"><h2 class="h2" data-i18n="g.h">Read before you start</h2><ul class="guides"><li><a data-i18n="g.0t" href="pages/install.html">Install on a USB stick</a><p data-i18n="g.0p">Verify the image, write it from Windows, Linux or macOS, and boot.</p></li><li><a data-i18n="g.1t" href="pages/encryption.html">What LUKS2 encryption protects</a><p data-i18n="g.1p">What it covers, what it doesn’t, and how to back up.</p></li><li><a data-i18n="g.2t" href="pages/troubleshooting.html">If the USB won’t boot</a><p data-i18n="g.2p">Boot keys, Secure Boot, legacy BIOS and Wi-Fi.</p></li></ul></div></section>
-<section class="sec writer" id="writer"><div class="wrap split"><figure class="writer-shots"><a href="assets/img/carryos-writer.png" target="_blank" rel="noopener"><img alt="CarryOS Writer start screen showing CarryOS 1.0" data-i18n-alt="wr.a1" height="765" loading="lazy" src="assets/img/carryos-writer.png" width="802"/></a><div><a href="assets/img/carryos-writer-usb.png" target="_blank" rel="noopener"><img alt="CarryOS Writer USB drive selection screen" data-i18n-alt="wr.a2" height="765" loading="lazy" src="assets/img/carryos-writer-usb.png" width="802"/></a><a href="assets/img/carryos-writer-write.png" target="_blank" rel="noopener"><img alt="CarryOS Writer writing progress screen" data-i18n-alt="wr.a3" height="765" loading="lazy" src="assets/img/carryos-writer-write.png" width="802"/></a></div><figcaption data-i18n="wr.c" class="fine">Screenshots: start, drive selection and writing. Click to enlarge.</figcaption></figure><div><h2 data-i18n="wr.h" class="h2">CarryOS Writer</h2><p data-i18n="wr.ver" class="fine">Current version: v1.2.0 · Windows and Linux</p><p data-i18n="wr.p" class="sub">A four-step wizard that puts CarryOS on your USB drive.</p><ul><li data-i18n="wr.l1">Steps: Start → USB drive → Write → Finish</li><li data-i18n="wr.l2">Writes straight to the USB drive, without a temporary image file</li><li data-i18n="wr.l3">Reads the drive back and verifies it after writing</li><li data-i18n="wr.l4">Writes CarryOS 1.0 (15.0 GB image)</li><li data-i18n="wr.l5">Anonymous usage statistics are optional (on by default)</li></ul><div class="cta"><a class="btn btn-solid lg" data-link="download" href="https://github.com/carryos/carryos.github.io/releases/latest"><span data-i18n="wr.get">Get CarryOS Writer</span></a><a class="btn btn-ghost lg" href="pages/install.html"><span data-i18n="wr.guide">Installation guide</span></a></div></div></div></section>
 <section class="sec dl" id="download">
 <img alt="" aria-hidden="true" class="dl-mark" height="1368" src="assets/img/logo.png" width="860"/>
 <div class="wrap">
@@ -280,8 +282,8 @@ sudo dd if=carryos.img of=/dev/sdX bs=4M status=progress conv=fsync</pre>
 </footer>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/i18n.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=2"></script>
 <script src="assets/js/ads.js"></script>
 <script async="" data-goatcounter="https://carry.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
-<script src="assets/js/site.js"></script></body>
+<script src="assets/js/site.js"></script><script src="assets/js/writer.js?v=2"></script></body>
 </html>
