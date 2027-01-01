@@ -1,9 +1,9 @@
 > [!WARNING]
 > **🇹🇷 Önizleme sürümü: sihirbaz uyarıları hakkında**
-> CarryOS henüz önizleme (v0.1) aşamasında. Bu yüzden sihirbazda zaman zaman **yanlış alarm (false positive)** niteliğinde uyarılar çıkabiliyor. Her donanımda sorunsuz çalışacağı da henüz garanti değil. Emin olmadığın bir uyarı görürsen devam etmeden [Issues](https://github.com/carryos/carryos.github.io/issues) sayfasından uyarının metniyle birlikte bildir. Şüphe duyanlar ya da mevcut indirmeyi kullanmak istemeyenler imajı **[archive.org üzerinden](https://archive.org/download/carryos.img)** indirebilir.
+> CarryOS henüz önizleme (v1.0) aşamasında. Bu yüzden sihirbazda zaman zaman **yanlış alarm (false positive)** niteliğinde uyarılar çıkabiliyor. Her donanımda sorunsuz çalışacağı da henüz garanti değil. Emin olmadığın bir uyarı görürsen devam etmeden [Issues](https://github.com/carryos/carryos.github.io/issues) sayfasından uyarının metniyle birlikte bildir. Şüphe duyanlar ya da mevcut indirmeyi kullanmak istemeyenler imajı **[archive.org üzerinden](https://archive.org/download/carryos.img)** indirebilir.
 >
 > **🇬🇧 Preview release: about wizard warnings**
-> CarryOS is still in preview (v0.1). Because of this, the wizard may sometimes show warnings that are **false positives**. Smooth operation on every piece of hardware isn't guaranteed yet either. If you see a warning you're unsure about, stop and report it with its exact text on the [Issues](https://github.com/carryos/carryos.github.io/issues) page. If you have doubts or prefer not to use the main download, you can get the image **[from archive.org](https://archive.org/download/carryos.img)**.
+> CarryOS is still in preview (v1.0). Because of this, the wizard may sometimes show warnings that are **false positives**. Smooth operation on every piece of hardware isn't guaranteed yet either. If you see a warning you're unsure about, stop and report it with its exact text on the [Issues](https://github.com/carryos/carryos.github.io/issues) page. If you have doubts or prefer not to use the main download, you can get the image **[from archive.org](https://archive.org/download/carryos.img)**.
 
 <div align="center">
 
@@ -21,7 +21,7 @@ A portable, encrypted Linux based on Debian 13 that fits on a USB stick.
 [**📝 Sürüm notları / Releases**](https://github.com/carryos/carryos.github.io/releases) ·
 [**🐞 Sorun bildir / Report an issue**](https://github.com/carryos/carryos.github.io/issues)
 
-![Durum](https://img.shields.io/badge/durum-önizleme%20v0.1-orange)
+![Durum](https://img.shields.io/badge/durum-önizleme%20v1.0-orange)
 ![Taban](https://img.shields.io/badge/taban-Debian%2013-a81d33)
 ![Masaüstü](https://img.shields.io/badge/masaüstü-MATE-87e64b)
 ![Şifreleme](https://img.shields.io/badge/ev-LUKS2-blue)
@@ -46,7 +46,7 @@ CarryOS, bir USB belleğe sığan taşınabilir bir Linux dağıtımıdır. Şif
 
 | | |
 |---|---|
-| 🔐 **Şifreli ev dizini** | Dosyaların USB'de LUKS2 (argon2id) ile şifrelenir. Şifren olmadan bellek anlamsız bir veri yığınıdır. |
+| 🔐 **Şifreli ev dizini** | Ev dizinin USB'de LUKS2 (argon2id) ile şifrelenir; sistem bölümleri şifreli değildir. |
 | 🧙 **Tek şifre, tek sihirbaz** | İlk açılışta kullanıcı adını ve şifreni seçersin. Aynı şifre hem hesabın olur hem şifreli depolamanı korur. |
 | 🐧 **Debian 13 tabanı** | Köklü ve kararlı bir temel. Binlerce paket `apt` ile bir komut uzağında. |
 | 🖥️ **MATE masaüstü** | Klasik düzeni ve düşük kaynak kullanımıyla bilinen, tanıdık bir masaüstü. |
@@ -59,7 +59,7 @@ CarryOS, bir USB belleğe sığan taşınabilir bir Linux dağıtımıdır. Şif
 > [!IMPORTANT]
 > **Alternatif indirme bağlantısı:** Sihirbazdan ya da diğer bileşenlerden şüphe duyanlar imajı **[archive.org üzerinden](https://archive.org/download/carryos.img)** de indirebilir. Oradaki dosya sıkıştırılmıştır (`carryos.img.gz`).
 
-1. **İmajı indir:** [Sürümler](https://github.com/carryos/carryos.github.io/releases/latest) sayfasından `carryos.img` dosyasını indir ve SHA-256 toplamını doğrula.
+1. **İmajı hazırla:** En kolayı, [Sürümler](https://github.com/carryos/carryos.github.io/releases/latest) sayfasındaki CarryOS Writer. Elle kurulum için [carryos.img.gz](https://www.archive.org/download/carryos.img/carryos.img.gz) dosyasını indirip aç ve SHA-256 değerini [kurulum sayfasıyla](https://carryos.github.io/pages/tr/install.html) karşılaştır.
 2. **USB'ye yaz:** En az 16 GB bir bellek kullan (USB 3.0 önerilir). balenaEtcher, Rufus (DD modu) ya da `dd` ile yazabilirsin.
 3. **USB'den başlat:** Bilgisayarı açarken boot menüsünü aç (F12, F10, Esc; Mac'te Option) ve belleği seç.
 4. **Sihirbazı tamamla:** Kullanıcı adı ve şifreni seç. Şifreli depolaman hazırlanır, giriş ekranı gelir.
@@ -68,7 +68,7 @@ Linux / macOS'ta komut satırıyla:
 
 ```bash
 # toplamı doğrula
-sha256sum -c carryos.img.sha256
+sha256sum carryos.img
 
 # belleğe yaz (sdX yerine kendi aygıtını yaz)
 sudo dd if=carryos.img of=/dev/sdX bs=4M status=progress conv=fsync
@@ -125,7 +125,7 @@ CarryOS is a portable Linux distribution that fits on a USB stick. Your encrypte
 
 | | |
 |---|---|
-| 🔐 **Encrypted home** | Your files are encrypted on the USB with LUKS2 (argon2id). Without your password the stick is just meaningless data. |
+| 🔐 **Encrypted home** | Your home folder is encrypted on the USB with LUKS2 (argon2id); system partitions are not. |
 | 🧙 **One password, one wizard** | On first boot you pick a username and password. The same password becomes your account login and protects your encrypted storage. |
 | 🐧 **Debian 13 base** | A rock-solid foundation. Thousands of packages are one `apt` command away. |
 | 🖥️ **MATE desktop** | A familiar desktop known for its classic layout and low resource use. |
@@ -138,7 +138,7 @@ CarryOS is a portable Linux distribution that fits on a USB stick. Your encrypte
 > [!IMPORTANT]
 > **Alternative download link:** If you have doubts about the wizard or other components, you can also download the image **[from archive.org](https://archive.org/download/carryos.img)**. The file there is compressed (`carryos.img.gz`).
 
-1. **Download the image:** get `carryos.img` from the [Releases](https://github.com/carryos/carryos.github.io/releases/latest) page and verify its SHA-256 checksum.
+1. **Get the image:** the easiest way is CarryOS Writer from [Releases](https://github.com/carryos/carryos.github.io/releases/latest). To do it by hand, download and unpack [carryos.img.gz](https://www.archive.org/download/carryos.img/carryos.img.gz), then compare its SHA-256 with the [install page](https://carryos.github.io/pages/install.html).
 2. **Write it to a USB stick:** use at least 16 GB (USB 3.0 recommended). balenaEtcher, Rufus (DD mode) or `dd` all work.
 3. **Boot from USB:** open the boot menu when powering on (F12, F10, Esc; Option on a Mac) and pick the stick.
 4. **Finish the wizard:** choose a username and password. Your encrypted storage is set up and the login screen appears.
@@ -147,7 +147,7 @@ On Linux / macOS from the command line:
 
 ```bash
 # verify the checksum
-sha256sum -c carryos.img.sha256
+sha256sum carryos.img
 
 # write to the stick (replace sdX with your own device)
 sudo dd if=carryos.img of=/dev/sdX bs=4M status=progress conv=fsync
@@ -194,8 +194,8 @@ Found a bug or have a suggestion? Open an [issue](https://github.com/carryos/car
 
 ## 🌐 Web sitesi / The website
 
-Bu depo aynı zamanda [carryos.github.io](https://carryos.github.io) sitesinin kaynağıdır: saf HTML + CSS + JS, derleme adımı yok, bağımlılık yok. Ziyaret sayısı için çerezsiz, anonim [GoatCounter](https://www.goatcounter.com) kullanılır; başka izleme yok. Türkçe (varsayılan) ve İngilizce içerir.<br>
-This repository is also the source of [carryos.github.io](https://carryos.github.io): plain HTML + CSS + JS, no build step, no dependencies. Visit counts use cookie-free, anonymous [GoatCounter](https://www.goatcounter.com); no other tracking. Available in Turkish (default) and English.
+Bu depo [carryos.github.io](https://carryos.github.io) sitesinin de kaynağıdır (HTML, CSS, JS; derleme adımı yok). Site EN, TR, DE ve ES dillerindedir; [GoatCounter](https://www.goatcounter.com) ve Google AdSense kullanır.<br>
+This repository is also the source of the website (plain HTML, CSS, JS; no build step), in EN, TR, DE and ES. It uses GoatCounter and Google AdSense.
 
 ```
 index.html            sayfanın tamamı / the whole page
@@ -205,6 +205,7 @@ assets/css/style.css  tüm tasarım / all styling (colors in :root)
 assets/js/config.js   bağlantılar ve sürüm bilgisi / links and version info
 assets/js/i18n.js     İngilizce çeviriler / English translations
 assets/js/main.js     animasyonlar, dil, etkileşimler / animations, language, interactions
+pages/                alt sayfalar (4 dil) / subpages (4 languages)
 assets/img/           logo, simgeler, görseller / logos, icons, images
 assets/fonts/         Inter + Lora (yerel / self-hosted)
 ```
@@ -216,7 +217,7 @@ python3 -m http.server 8000
 # http://localhost:8000
 ```
 
-- **Metin değiştirmek / Editing text:** Türkçe metinler `index.html` içinde, İngilizce karşılıkları `assets/js/i18n.js` içinde aynı `data-i18n` anahtarıyla durur. / Turkish text lives in `index.html`, English in `assets/js/i18n.js`, matched by the same `data-i18n` key.
+- **Metin / Text:** `index.html`, `assets/js/i18n.js`, `pages/`
 - **Sürüm, boyut, SHA-256 / Version, size, SHA-256:** `assets/js/config.js`
 
 ## 📄 Lisans notları / License notes
