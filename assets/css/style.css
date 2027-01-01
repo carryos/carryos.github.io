@@ -236,7 +236,7 @@ code{font-family:var(--mono);font-size:.88em;background:rgba(var(--ink),.08);pad
 /* ---------- download ---------- */
 .dl{text-align:center;overflow:hidden;isolation:isolate;border-top:1px solid var(--line)}
 .dl .kicker{justify-content:center}
-.dl-mark{position:absolute;z-index:-1;left:50%;top:50%;height:130%;width:auto;transform:translate(-50%,-48%) rotate(-8deg);opacity:.07;filter:blur(.4px)}
+.dl-mark{position:absolute;z-index:-1;left:50%;top:50%;height:130%;width:auto;max-width:none;transform:translate(-50%,-48%) rotate(-8deg);opacity:.07;filter:blur(.4px)}
 .mega{margin:0 0 40px;font:600 clamp(3.6rem,12vw,11rem)/.92 var(--disp);letter-spacing:-.055em}
 .mega .serif{font-size:1.04em;letter-spacing:-.03em}
 .dl .cta{justify-content:center;margin-bottom:54px}
