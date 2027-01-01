@@ -9,7 +9,7 @@ window.CARRYOS = {
   releasesUrl: "https://github.com/carryos/carryos.github.io/releases",   // Sürüm notları sayfası
   version:     "v0.1",                      // Sürüm etiketi
   imageSize:   "≈ 14 GiB",                  // İmaj boyutu
-  sha256:      "—",                         // SHA-256 toplamı (yayınlayınca yapıştır)
+  sha256:      "a755a7b463d025f0faed40a79cb6482a3396b20e14a934df26928f4df46ab873",                         // SHA-256 toplamı (yayınlayınca yapıştır)
 
   // ---- Reklamlar (Google AdSense) ----
   adClient:    "ca-pub-6968273160398959",

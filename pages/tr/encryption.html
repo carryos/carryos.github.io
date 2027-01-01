@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+
+<html lang="tr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>CarryOS'ta LUKS2 şifreleme | CarryOS</title>
+<meta content="LUKS2 ile şifreli ev dizini neyi korur, neyi korumaz ve verini nasıl yedeklersin." name="description"/>
+<meta content="#1c1d1f" name="theme-color"/>
+<link href="../../assets/img/favicon.ico" rel="icon"/>
+<link href="../../assets/css/style.css" rel="stylesheet"/>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6968273160398959"></script>
+<link href="https://carryos.github.io/pages/encryption.html" hreflang="en" rel="alternate"/><link href="https://carryos.github.io/pages/tr/encryption.html" hreflang="tr" rel="alternate"/><link href="https://carryos.github.io/pages/de/encryption.html" hreflang="de" rel="alternate"/><link href="https://carryos.github.io/pages/es/encryption.html" hreflang="es" rel="alternate"/><link href="https://carryos.github.io/pages/encryption.html" hreflang="x-default" rel="alternate"/></head>
+<body class="doc">
+<header class="top"><a class="brand" href="../../"><img alt="" height="30" src="../../assets/img/mark-nav.png" width="30"/><span>CarryOS</span></a><nav aria-label="Main menu"><a href="guide.html">Rehber</a><a href="install.html">Kurulum</a><a href="troubleshooting.html">Sorun giderme</a><a href="faq.html">SSS</a><a class="get" href="https://github.com/carryos/carryos.github.io/releases/latest">İndir</a><details class="langs"><summary aria-label="Dil"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><span>TR</span></summary><div><a data-lang="en" href="../encryption.html" hreflang="en" lang="en">English</a><a data-lang="tr" href="encryption.html" hreflang="tr" lang="tr" aria-current="true">Türkçe</a><a data-lang="de" href="../de/encryption.html" hreflang="de" lang="de">Deutsch</a><a data-lang="es" href="../es/encryption.html" hreflang="es" lang="es">Español</a></div></details></nav></header>
+<main class="with-side"><aside><nav aria-label="Guide"><a href="guide.html">Genel bakış</a><a href="install.html">Kurulum</a><a href="first-steps.html">İlk adımlar</a><a aria-current="page" href="encryption.html">Şifreleme</a><a href="troubleshooting.html">Sorun giderme</a><a href="faq.html">SSS</a></nav></aside><article><h1>CarryOS'ta LUKS2 şifreleme</h1><p>CarryOS ev dizinini LUKS2 ile şifreler. LUKS, Linux'ta disk şifreleme için yaygın kullanılan standarttır. Anahtar türetme için argon2id kullanılır; bu yöntem her şifre denemesini bellek ve işlem gücü açısından pahalı hâle getirerek kaba kuvvet saldırılarını yavaşlatır.</p>
+<h2>Neyi korur?</h2>
+<p>Belleği kaybeder ya da çaldırırsan, kapalı durumdaki şifreli alandaki dosyalar şifre bilinmeden okunamaz. Belgelerin ve ayarların bu alanda durur.</p>
+<h2>Neyi korumaz?</h2>
+<ul><li>Sistem açık ve kilit çözülmüşken çalışan zararlı yazılımlar dosyalarına erişebilir.</li><li>Güvenmediğin bir bilgisayarda donanımsal tuş kaydedici ya da değiştirilmiş firmware şifreni ele geçirebilir.</li><li>Belleğin şifrelenmemiş sistem bölümleri, ona fiziksel erişimi olan biri tarafından değiştirilebilir.</li><li>Bellek bozulursa şifreleme verini geri getirmez.</li></ul>
+<h2>İyi bir şifre seç</h2>
+<p>Birbiriyle ilgisiz birkaç kelimeden oluşan uzun bir parola, kısa ve karmaşık bir paroladan hem daha güçlü hem akılda daha kalıcı olabilir. Başka yerde kullandığın bir şifreyi seçme. Unutursan şifreli dosyalar açılamaz.</p>
+<h2>Yedek al</h2>
+<p>USB bellekler bozulabilir ve kaybolabilir. Önemli dosyalarını düzenli olarak ikinci bir yere kopyala. İleri düzey kullanıcılar <code>cryptsetup luksHeaderBackup</code> ile şifreleme başlığını da yedekleyebilir; bu yedeği güvenli bir yerde sakla, dosya yedeğinin yerine geçmez.</p><div class="pager"><a class="prev" href="first-steps.html"><small>Önceki</small>İlk adımlar</a><a class="next" href="troubleshooting.html"><small>Sonraki</small>Sorun giderme</a></div></article></main>
+<footer class="bottom"><nav aria-label="Footer"><a href="install.html">Kurulum</a><a href="encryption.html">Şifreleme</a><a href="troubleshooting.html">Sorun giderme</a><a href="faq.html">SSS</a><a href="guide.html">Genel bakış</a><a href="about.html">Hakkında</a><a href="contact.html">İletişim</a><a href="privacy.html">Gizlilik</a><a href="terms.html">Koşullar</a></nav><p>© CarryOS</p></footer>
+<script async="" data-goatcounter="https://carry.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+<script src="../../assets/js/site.js"></script></body>
+</html>

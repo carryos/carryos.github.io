@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>LUKS2-Verschlüsselung in CarryOS | CarryOS</title>
+<meta content="Was der verschlüsselte Home-Ordner schützt, was nicht, und wie du Backups machst." name="description"/>
+<meta content="#1c1d1f" name="theme-color"/>
+<link href="../../assets/img/favicon.ico" rel="icon"/>
+<link href="../../assets/css/style.css" rel="stylesheet"/>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6968273160398959"></script>
+<link href="https://carryos.github.io/pages/encryption.html" hreflang="en" rel="alternate"/><link href="https://carryos.github.io/pages/tr/encryption.html" hreflang="tr" rel="alternate"/><link href="https://carryos.github.io/pages/de/encryption.html" hreflang="de" rel="alternate"/><link href="https://carryos.github.io/pages/es/encryption.html" hreflang="es" rel="alternate"/><link href="https://carryos.github.io/pages/encryption.html" hreflang="x-default" rel="alternate"/></head>
+<body class="doc">
+<header class="top"><a class="brand" href="../../"><img alt="" height="30" src="../../assets/img/mark-nav.png" width="30"/><span>CarryOS</span></a><nav aria-label="Hauptmenü"><a href="guide.html">Anleitung</a><a href="install.html">Installation</a><a href="troubleshooting.html">Fehlerbehebung</a><a href="faq.html">FAQ</a><a class="get" href="https://github.com/carryos/carryos.github.io/releases/latest">Herunterladen</a><details class="langs"><summary aria-label="Sprache"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><span>DE</span></summary><div><a data-lang="en" href="../encryption.html" hreflang="en" lang="en">English</a><a data-lang="tr" href="../tr/encryption.html" hreflang="tr" lang="tr">Türkçe</a><a data-lang="de" href="encryption.html" hreflang="de" lang="de" aria-current="true">Deutsch</a><a data-lang="es" href="../es/encryption.html" hreflang="es" lang="es">Español</a></div></details></nav></header>
+<main class="with-side"><aside><nav aria-label="Anleitung"><a href="guide.html">Übersicht</a><a href="install.html">Installation</a><a href="first-steps.html">Erste Schritte</a><a aria-current="page" href="encryption.html">Verschlüsselung</a><a href="troubleshooting.html">Fehlerbehebung</a><a href="faq.html">FAQ</a></nav></aside><article><h1>LUKS2-Verschlüsselung in CarryOS</h1>
+<p>CarryOS verschlüsselt deinen Home-Ordner mit LUKS2, dem gängigen Standard für Festplattenverschlüsselung unter Linux. Der Schlüssel wird mit argon2id abgeleitet, wodurch jeder Rateversuch viel Speicher und Rechenzeit kostet.</p>
+<h2>Was sie schützt</h2>
+<p>Verlierst du den Stick, können die Dateien im gesperrten verschlüsselten Bereich ohne dein Passwort nicht gelesen werden.</p>
+<h2>Was sie nicht schützt</h2>
+<ul><li>Schadsoftware, die läuft, während dein Speicher entsperrt ist, kann deine Dateien lesen.</li><li>Ein Hardware-Keylogger oder manipulierte Firmware auf einem fremden Rechner kann dein Passwort abfangen.</li><li>Wer physischen Zugriff hat, könnte die unverschlüsselten Systempartitionen verändern.</li><li>Verschlüsselung bringt keine Daten von einem defekten Stick zurück.</li></ul>
+<h2>Passwort und Backups</h2>
+<p>Eine lange Passphrase aus zusammenhanglosen Wörtern ist stark und leicht zu merken. Verwende sie nirgends sonst. Vergisst du sie, bleiben die Dateien gesperrt. USB-Sticks gehen kaputt und verloren, also bewahre von allem Wichtigen eine zweite Kopie auf. Fortgeschrittene können zusätzlich den LUKS-Header mit <code>cryptsetup luksHeaderBackup</code> sichern; das ersetzt keine Dateisicherung.</p>
+<div class="pager"><a class="prev" href="first-steps.html"><small>Zurück</small>Erste Schritte</a><a class="next" href="troubleshooting.html"><small>Weiter</small>Fehlerbehebung</a></div></article></main>
+<footer class="bottom"><nav aria-label="Fußzeile"><a href="install.html">Installation</a><a href="encryption.html">Verschlüsselung</a><a href="troubleshooting.html">Fehlerbehebung</a><a href="faq.html">FAQ</a><a href="guide.html">Anleitung</a><a href="about.html">Über uns</a><a href="contact.html">Kontakt</a><a href="privacy.html">Datenschutz</a><a href="terms.html">Nutzungsbedingungen</a></nav><p>© CarryOS</p></footer>
+<script async="" data-goatcounter="https://carry.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+<script src="../../assets/js/site.js"></script></body>
+</html>

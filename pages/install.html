@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Install CarryOS on a USB stick | CarryOS</title>
+<meta content="Verify the CarryOS image and write it to a USB stick on Windows, Linux or macOS." name="description"/>
+<meta content="#1c1d1f" name="theme-color"/>
+<link href="../assets/img/favicon.ico" rel="icon"/>
+<link href="../assets/css/style.css" rel="stylesheet"/>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6968273160398959"></script>
+<link href="https://carryos.github.io/pages/install.html" hreflang="en" rel="alternate"/><link href="https://carryos.github.io/pages/tr/install.html" hreflang="tr" rel="alternate"/><link href="https://carryos.github.io/pages/de/install.html" hreflang="de" rel="alternate"/><link href="https://carryos.github.io/pages/es/install.html" hreflang="es" rel="alternate"/><link href="https://carryos.github.io/pages/install.html" hreflang="x-default" rel="alternate"/></head>
+<body class="doc">
+<header class="top"><a class="brand" href="../"><img alt="" height="30" src="../assets/img/mark-nav.png" width="30"/><span>CarryOS</span></a><nav aria-label="Main menu"><a href="guide.html">Guide</a><a aria-current="page" href="install.html">Install</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a class="get" href="https://github.com/carryos/carryos.github.io/releases/latest">Download</a><details class="langs"><summary aria-label="Language"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><span>EN</span></summary><div><a data-lang="en" href="install.html" hreflang="en" lang="en" aria-current="true">English</a><a data-lang="tr" href="tr/install.html" hreflang="tr" lang="tr">Türkçe</a><a data-lang="de" href="de/install.html" hreflang="de" lang="de">Deutsch</a><a data-lang="es" href="es/install.html" hreflang="es" lang="es">Español</a></div></details></nav></header>
+<main class="with-side"><aside><nav aria-label="Guide"><a href="guide.html">Overview</a><a aria-current="page" href="install.html">Install</a><a href="first-steps.html">First steps</a><a href="encryption.html">Encryption</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav></aside><article><h1>Install CarryOS on a USB stick</h1>
+<p>You need a USB stick of at least 16 GB; USB 3.0 or newer is recommended. Writing erases everything on it, so copy your files elsewhere first.</p>
+<h2>Easiest: CarryOS Writer</h2>
+<p>Download CarryOS Writer for Windows or Linux from <a href="https://github.com/carryos/carryos.github.io/releases/latest">GitHub Releases</a>. It lists only USB drives, streams the image straight to the stick, then reads it back and checks the SHA-256. The app is not code-signed yet: if Windows SmartScreen warns you, choose More info, then Run anyway.</p>
+<p>The macOS build is paused. On macOS you can run <code>python3 writer/carryos_writer.py</code> from the repository, or write the image yourself.</p>
+<h2>Manual way</h2>
+<p>Download <a href="https://www.archive.org/download/carryos.img/carryos.img.gz">carryos.img.gz</a> from archive.org and unpack it. The unpacked <code>carryos.img</code> should have this SHA-256:</p>
+<pre>a755a7b463d025f0faed40a79cb6482a3396b20e14a934df26928f4df46ab873</pre>
+<pre># Windows
+certutil -hashfile carryos.img SHA256
+# Linux
+sha256sum carryos.img
+# macOS
+shasum -a 256 carryos.img</pre>
+<p>If it differs, don’t write it. On Windows use balenaEtcher, or Rufus in DD mode. On Linux, find your stick with <code>lsblk</code> and replace <code>sdX</code>:</p>
+<pre>sudo dd if=carryos.img of=/dev/sdX bs=4M status=progress conv=fsync</pre>
+<p>A wrong device name can erase your computer’s disk.</p>
+<h2>First boot</h2>
+<p>Restart with the stick plugged in and pick it in the boot menu. The wizard helps you connect, asks for a username and password, then creates the encrypted storage. Don’t unplug or power off during this step.</p>
+<p>This preview may show false-positive warnings. If you are unsure about one, stop and <a href="https://github.com/carryos/carryos.github.io/issues">report its exact text</a>.</p>
+<div class="pager"><a class="prev" href="guide.html"><small>Previous</small>Overview</a><a class="next" href="first-steps.html"><small>Next</small>First steps</a></div></article></main>
+<footer class="bottom"><nav aria-label="Footer"><a href="install.html">Install</a><a href="encryption.html">Encryption</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="guide.html">Guide</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><p>© CarryOS</p></footer>
+<script async="" data-goatcounter="https://carry.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+<script src="../assets/js/site.js"></script></body>
+</html>

@@ -16,6 +16,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - run: cp writer/* .
 
       - uses: actions/setup-python@v5
         with:
@@ -39,6 +40,7 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+      - run: cp writer/* .
 
       - uses: actions/setup-python@v5
         with:
@@ -91,6 +93,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - run: cp writer/* .
 
       - uses: actions/download-artifact@v4
         with:
@@ -134,9 +137,9 @@ jobs:
 
             echo "### macOS Support / macOS Desteği"
             echo
-            echo "**English:** The macOS .dmg build is temporarily paused due to GitHub macOS runner delays. macOS users can run \`python3 carryos_writer.py\` or use the raw \`.img.gz\` image available on [Archive.org](http://archive.org/)."
+            echo "**English:** The macOS .dmg build is temporarily paused due to GitHub macOS runner delays. macOS users can run \`python3 writer/carryos_writer.py\` or use the raw \`.img.gz\` image available on [Archive.org](http://archive.org/)."
             echo
-            echo "**Türkçe:** GitHub macOS runner gecikmeleri nedeniyle macOS .dmg derlemesi geçici olarak duraklatılmıştır. macOS kullanıcıları \`python3 carryos_writer.py\` komutunu çalıştırabilir veya [Archive.org](http://archive.org/) üzerindeki ham \`.img.gz\` dosyasını kullanabilir."
+            echo "**Türkçe:** GitHub macOS runner gecikmeleri nedeniyle macOS .dmg derlemesi geçici olarak duraklatılmıştır. macOS kullanıcıları \`python3 writer/carryos_writer.py\` komutunu çalıştırabilir veya [Archive.org](http://archive.org/) üzerindeki ham \`.img.gz\` dosyasını kullanabilir."
 
           } > notes.md
 

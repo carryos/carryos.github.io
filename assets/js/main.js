@@ -9,7 +9,7 @@
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var CFG = window.CARRYOS || {};
   var I18N = window.CARRY_I18N;
-  var lang = "tr";
+  var lang = "en";
 
   /* ---------- config → bağlantılar ---------- */
   $$("[data-link]").forEach(function (a) {
@@ -24,22 +24,25 @@
 
   /* ---------- dil ---------- */
   var statementEl = $("#statement");
-  function store() { $$("[data-i18n]").forEach(function (el) { if (el.dataset.tr === undefined) el.dataset.tr = el.innerHTML; }); }
+  function store() { $$("[data-i18n]").forEach(function (el) { if (el.dataset.orig === undefined) el.dataset.orig = el.innerHTML; }); }
   function setLang(l, save) {
     lang = l; store();
     $$("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n");
-      el.innerHTML = l === "en" && I18N.en[k] !== undefined ? I18N.en[k] : el.dataset.tr;
+      el.innerHTML = l !== "en" && I18N[l][k] !== undefined ? I18N[l][k] : el.dataset.orig;
     });
     document.documentElement.lang = l;
     document.title = I18N.meta[l].title;
     var md = $('meta[name="description"]'); if (md) md.setAttribute("content", I18N.meta[l].desc);
-    var sp = $$("#langBtn span"); sp[0].classList.toggle("on", l === "tr"); sp[1].classList.toggle("on", l === "en");
+    $(".langs summary span").textContent = l.toUpperCase();
+    $$(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.lang === l); });
     if (save) { try { localStorage.setItem("carryos-lang", l); } catch (e) {} }
     buildStatement(); renderUsb(usbIdx); startTerm(); buildCipher();
     var cb = $("#copyBtn"); if (cb) cb.textContent = I18N.dyn[l].copy;
   }
-  $("#langBtn").addEventListener("click", function () { setLang(lang === "tr" ? "en" : "tr", true); });
+  $$(".langs button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.lang, true); $(".langs").open = false; }); });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".langs")) $(".langs").open = false; });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") $(".langs").open = false; });
 
   /* ---------- nav ---------- */
   var nav = $("#nav"), burger = $("#burger"), links = $("#navLinks");
@@ -224,8 +227,7 @@
   /* ---------- başlat ---------- */
   var saved = null;
   try { saved = localStorage.getItem("carryos-lang"); } catch (e) {}
-  if (!saved && /^en/i.test(navigator.language || "")) saved = "en";
   store();
-  if (saved === "en") setLang("en", false); else { buildStatement(); renderUsb(usbIdx); buildCipher(); }
+  if (saved && saved !== "en" && I18N[saved]) setLang(saved, false); else { buildStatement(); renderUsb(usbIdx); buildCipher(); }
   onScroll();
 })();

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>CarryOS auf einem USB-Stick installieren | CarryOS</title>
+<meta content="Das CarryOS-Image prüfen und unter Windows, Linux oder macOS auf einen USB-Stick schreiben." name="description"/>
+<meta content="#1c1d1f" name="theme-color"/>
+<link href="../../assets/img/favicon.ico" rel="icon"/>
+<link href="../../assets/css/style.css" rel="stylesheet"/>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6968273160398959"></script>
+<link href="https://carryos.github.io/pages/install.html" hreflang="en" rel="alternate"/><link href="https://carryos.github.io/pages/tr/install.html" hreflang="tr" rel="alternate"/><link href="https://carryos.github.io/pages/de/install.html" hreflang="de" rel="alternate"/><link href="https://carryos.github.io/pages/es/install.html" hreflang="es" rel="alternate"/><link href="https://carryos.github.io/pages/install.html" hreflang="x-default" rel="alternate"/></head>
+<body class="doc">
+<header class="top"><a class="brand" href="../../"><img alt="" height="30" src="../../assets/img/mark-nav.png" width="30"/><span>CarryOS</span></a><nav aria-label="Hauptmenü"><a href="guide.html">Anleitung</a><a aria-current="page" href="install.html">Installation</a><a href="troubleshooting.html">Fehlerbehebung</a><a href="faq.html">FAQ</a><a class="get" href="https://github.com/carryos/carryos.github.io/releases/latest">Herunterladen</a><details class="langs"><summary aria-label="Sprache"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><span>DE</span></summary><div><a data-lang="en" href="../install.html" hreflang="en" lang="en">English</a><a data-lang="tr" href="../tr/install.html" hreflang="tr" lang="tr">Türkçe</a><a data-lang="de" href="install.html" hreflang="de" lang="de" aria-current="true">Deutsch</a><a data-lang="es" href="../es/install.html" hreflang="es" lang="es">Español</a></div></details></nav></header>
+<main class="with-side"><aside><nav aria-label="Anleitung"><a href="guide.html">Übersicht</a><a aria-current="page" href="install.html">Installation</a><a href="first-steps.html">Erste Schritte</a><a href="encryption.html">Verschlüsselung</a><a href="troubleshooting.html">Fehlerbehebung</a><a href="faq.html">FAQ</a></nav></aside><article><h1>CarryOS auf einem USB-Stick installieren</h1>
+<p>Du brauchst einen USB-Stick mit mindestens 16 GB; empfohlen wird USB 3.0 oder neuer. Beim Schreiben wird alles darauf gelöscht, sichere deine Dateien also vorher woanders.</p>
+<h2>Am einfachsten: CarryOS Writer</h2>
+<p>Lade CarryOS Writer für Windows oder Linux von <a href="https://github.com/carryos/carryos.github.io/releases/latest">GitHub Releases</a> herunter. Er listet nur USB-Laufwerke auf, schreibt das Image direkt auf den Stick, liest es danach zurück und prüft die SHA-256-Summe. Die App ist noch nicht code-signiert: Wenn Windows SmartScreen warnt, wähle „Weitere Informationen“ und dann „Trotzdem ausführen“.</p>
+<p>Der macOS-Build ist pausiert. Unter macOS kannst du <code>python3 writer/carryos_writer.py</code> aus dem Repository starten oder das Image selbst schreiben.</p>
+<h2>Manuell</h2>
+<p>Lade <a href="https://www.archive.org/download/carryos.img/carryos.img.gz">carryos.img.gz</a> von archive.org herunter und entpacke die Datei. Die entpackte <code>carryos.img</code> sollte diese SHA-256-Summe haben:</p>
+<pre>a755a7b463d025f0faed40a79cb6482a3396b20e14a934df26928f4df46ab873</pre>
+<pre># Windows
+certutil -hashfile carryos.img SHA256
+# Linux
+sha256sum carryos.img
+# macOS
+shasum -a 256 carryos.img</pre>
+<p>Weicht die Summe ab, schreibe das Image nicht. Unter Windows nimm balenaEtcher oder Rufus im DD-Modus. Unter Linux suchst du deinen Stick mit <code>lsblk</code> und ersetzt <code>sdX</code>:</p>
+<pre>sudo dd if=carryos.img of=/dev/sdX bs=4M status=progress conv=fsync</pre>
+<p>Ein falscher Gerätename kann die Festplatte deines Rechners löschen.</p>
+<h2>Erster Start</h2>
+<p>Starte mit eingestecktem Stick neu und wähle ihn im Boot-Menü. Der Assistent hilft dir beim Verbinden, fragt nach Benutzername und Passwort und erstellt dann den verschlüsselten Speicher. Währenddessen den Stick nicht abziehen und den Rechner nicht ausschalten.</p>
+<p>Diese Vorschauversion kann Fehlalarme anzeigen. Wenn du bei einer Warnung unsicher bist, brich ab und <a href="https://github.com/carryos/carryos.github.io/issues">melde den genauen Wortlaut</a>.</p>
+<div class="pager"><a class="prev" href="guide.html"><small>Zurück</small>Übersicht</a><a class="next" href="first-steps.html"><small>Weiter</small>Erste Schritte</a></div></article></main>
+<footer class="bottom"><nav aria-label="Fußzeile"><a href="install.html">Installation</a><a href="encryption.html">Verschlüsselung</a><a href="troubleshooting.html">Fehlerbehebung</a><a href="faq.html">FAQ</a><a href="guide.html">Anleitung</a><a href="about.html">Über uns</a><a href="contact.html">Kontakt</a><a href="privacy.html">Datenschutz</a><a href="terms.html">Nutzungsbedingungen</a></nav><p>© CarryOS</p></footer>
+<script async="" data-goatcounter="https://carry.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+<script src="../../assets/js/site.js"></script></body>
+</html>

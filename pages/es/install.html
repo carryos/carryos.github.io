@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Instalar CarryOS en una memoria USB | CarryOS</title>
+<meta content="Verifica la imagen de CarryOS y grábala en una memoria USB desde Windows, Linux o macOS." name="description"/>
+<meta content="#1c1d1f" name="theme-color"/>
+<link href="../../assets/img/favicon.ico" rel="icon"/>
+<link href="../../assets/css/style.css" rel="stylesheet"/>
+<script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6968273160398959"></script>
+<link href="https://carryos.github.io/pages/install.html" hreflang="en" rel="alternate"/><link href="https://carryos.github.io/pages/tr/install.html" hreflang="tr" rel="alternate"/><link href="https://carryos.github.io/pages/de/install.html" hreflang="de" rel="alternate"/><link href="https://carryos.github.io/pages/es/install.html" hreflang="es" rel="alternate"/><link href="https://carryos.github.io/pages/install.html" hreflang="x-default" rel="alternate"/></head>
+<body class="doc">
+<header class="top"><a class="brand" href="../../"><img alt="" height="30" src="../../assets/img/mark-nav.png" width="30"/><span>CarryOS</span></a><nav aria-label="Menú principal"><a href="guide.html">Guía</a><a aria-current="page" href="install.html">Instalación</a><a href="troubleshooting.html">Solución de problemas</a><a href="faq.html">Preguntas</a><a class="get" href="https://github.com/carryos/carryos.github.io/releases/latest">Descargar</a><details class="langs"><summary aria-label="Idioma"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><span>ES</span></summary><div><a data-lang="en" href="../install.html" hreflang="en" lang="en">English</a><a data-lang="tr" href="../tr/install.html" hreflang="tr" lang="tr">Türkçe</a><a data-lang="de" href="../de/install.html" hreflang="de" lang="de">Deutsch</a><a data-lang="es" href="install.html" hreflang="es" lang="es" aria-current="true">Español</a></div></details></nav></header>
+<main class="with-side"><aside><nav aria-label="Guía"><a href="guide.html">Resumen</a><a aria-current="page" href="install.html">Instalación</a><a href="first-steps.html">Primeros pasos</a><a href="encryption.html">Cifrado</a><a href="troubleshooting.html">Solución de problemas</a><a href="faq.html">Preguntas</a></nav></aside><article><h1>Instalar CarryOS en una memoria USB</h1>
+<p>Necesitas una memoria USB de al menos 16 GB; se recomienda USB 3.0 o superior. Al grabar se borra todo su contenido, así que copia antes tus archivos a otro sitio.</p>
+<h2>Lo más fácil: CarryOS Writer</h2>
+<p>Descarga CarryOS Writer para Windows o Linux desde <a href="https://github.com/carryos/carryos.github.io/releases/latest">GitHub Releases</a>. Solo muestra unidades USB, graba la imagen directamente en la memoria, la vuelve a leer y comprueba el SHA-256. La aplicación aún no está firmada: si Windows SmartScreen te avisa, elige «Más información» y luego «Ejecutar de todas formas».</p>
+<p>La compilación para macOS está en pausa. En macOS puedes ejecutar <code>python3 writer/carryos_writer.py</code> desde el repositorio o grabar la imagen tú mismo.</p>
+<h2>De forma manual</h2>
+<p>Descarga <a href="https://www.archive.org/download/carryos.img/carryos.img.gz">carryos.img.gz</a> desde archive.org y descomprímelo. El archivo <code>carryos.img</code> descomprimido debe tener este SHA-256:</p>
+<pre>a755a7b463d025f0faed40a79cb6482a3396b20e14a934df26928f4df46ab873</pre>
+<pre># Windows
+certutil -hashfile carryos.img SHA256
+# Linux
+sha256sum carryos.img
+# macOS
+shasum -a 256 carryos.img</pre>
+<p>Si no coincide, no la grabes. En Windows usa balenaEtcher o Rufus en modo DD. En Linux, localiza tu memoria con <code>lsblk</code> y sustituye <code>sdX</code>:</p>
+<pre>sudo dd if=carryos.img of=/dev/sdX bs=4M status=progress conv=fsync</pre>
+<p>Un nombre de dispositivo equivocado puede borrar el disco de tu ordenador.</p>
+<h2>Primer arranque</h2>
+<p>Reinicia con la memoria conectada y elígela en el menú de arranque. El asistente te ayuda a conectarte, pide un nombre de usuario y una contraseña y después crea el almacenamiento cifrado. No desconectes la memoria ni apagues el equipo durante este paso.</p>
+<p>Esta versión preliminar puede mostrar falsos positivos. Si dudas de algún aviso, detente e <a href="https://github.com/carryos/carryos.github.io/issues">informa de su texto exacto</a>.</p>
+<div class="pager"><a class="prev" href="guide.html"><small>Anterior</small>Resumen</a><a class="next" href="first-steps.html"><small>Siguiente</small>Primeros pasos</a></div></article></main>
+<footer class="bottom"><nav aria-label="Pie de página"><a href="install.html">Instalación</a><a href="encryption.html">Cifrado</a><a href="troubleshooting.html">Solución de problemas</a><a href="faq.html">Preguntas</a><a href="guide.html">Guía</a><a href="about.html">Acerca de</a><a href="contact.html">Contacto</a><a href="privacy.html">Privacidad</a><a href="terms.html">Condiciones</a></nav><p>© CarryOS</p></footer>
+<script async="" data-goatcounter="https://carry.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+<script src="../../assets/js/site.js"></script></body>
+</html>
