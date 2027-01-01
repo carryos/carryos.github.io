@@ -4,20 +4,31 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>CarryOS guide | CarryOS</title>
-<meta content="Guides for installing CarryOS, understanding its encryption and fixing boot problems." name="description"/>
+<title>CarryOS guide | CarryOS Linux</title>
 <meta content="#1c1d1f" name="theme-color"/>
 <link href="../assets/img/favicon.ico" rel="icon"/>
 <link href="../assets/css/style.css" rel="stylesheet"/>
 <script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6968273160398959"></script>
-<link href="https://carryos.github.io/pages/guide.html" hreflang="en" rel="alternate"/><link href="https://carryos.github.io/pages/tr/guide.html" hreflang="tr" rel="alternate"/><link href="https://carryos.github.io/pages/de/guide.html" hreflang="de" rel="alternate"/><link href="https://carryos.github.io/pages/es/guide.html" hreflang="es" rel="alternate"/><link href="https://carryos.github.io/pages/guide.html" hreflang="x-default" rel="alternate"/></head>
+<link rel="canonical" href="https://carryos.github.io/pages/guide.html">
+<link rel="alternate" hreflang="en" href="https://carryos.github.io/pages/guide.html">
+<link rel="alternate" hreflang="tr" href="https://carryos.github.io/pages/tr/guide.html">
+<link rel="alternate" hreflang="de" href="https://carryos.github.io/pages/de/guide.html">
+<link rel="alternate" hreflang="es" href="https://carryos.github.io/pages/es/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://carryos.github.io/pages/guide.html">
+<meta name="description" content="CarryOS Linux (persistent USB): Guides for installing CarryOS, understanding its encryption and fixing boot problems.">
+<meta property="og:title" content="CarryOS guide | CarryOS Linux">
+<meta property="og:description" content="CarryOS Linux (persistent USB): Guides for installing CarryOS, understanding its encryption and fixing boot problems.">
+<meta property="og:url" content="https://carryos.github.io/pages/guide.html">
+<meta property="og:image" content="https://carryos.github.io/assets/img/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://carryos.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CarryOS guide", "item": "https://carryos.github.io/pages/guide.html"}]}</script>
+</head>
 <body class="doc">
 <header class="top"><a class="brand" href="../"><img alt="" height="30" src="../assets/img/mark-nav.png" width="30"/><span>CarryOS</span></a><nav aria-label="Main menu"><a aria-current="page" href="guide.html">Guide</a><a href="install.html">Install</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a class="get" href="https://github.com/carryos/carryos.github.io/releases/latest">Download</a><details class="langs"><summary aria-label="Language"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><span>EN</span></summary><div><a data-lang="en" href="guide.html" hreflang="en" lang="en" aria-current="true">English</a><a data-lang="tr" href="tr/guide.html" hreflang="tr" lang="tr">Türkçe</a><a data-lang="de" href="de/guide.html" hreflang="de" lang="de">Deutsch</a><a data-lang="es" href="es/guide.html" hreflang="es" lang="es">Español</a></div></details></nav></header>
 <main class="with-side"><aside><nav aria-label="Guide"><a aria-current="page" href="guide.html">Overview</a><a href="install.html">Install</a><a href="first-steps.html">First steps</a><a href="encryption.html">Encryption</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a></nav></aside><article><h1>CarryOS guide</h1>
 <p>CarryOS is a portable Linux based on Debian 13 that boots from a USB stick. These pages cover what to know before you try it.</p>
 <ol class="hub"><li><a href="install.html"><b>Install CarryOS</b><span>Download, verify and write the stick.</span></a></li><li><a href="first-steps.html"><b>First steps</b><span>Network, updates, apps and safe shutdown.</span></a></li><li><a href="encryption.html"><b>Understand encryption</b><span>What LUKS2 protects and what it doesn’t.</span></a></li><li><a href="troubleshooting.html"><b>Fix boot problems</b><span>Boot keys, Secure Boot, BIOS and Wi-Fi.</span></a></li><li><a href="faq.html"><b>Quick answers</b><span>Disk safety, cost, apps and browser.</span></a></li></ol>
-<div class="pager"><a class="next" href="install.html"><small>Next</small>Install</a></div></article></main>
-<footer class="bottom"><nav aria-label="Footer"><a href="install.html">Install</a><a href="encryption.html">Encryption</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="guide.html">Guide</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><p>© CarryOS</p></footer>
+<h2>Which one fits you?</h2><div class="cmp"><table><tr><th></th><th>Standard live USB</th><th>Tails</th><th>Full disk install</th><th>CarryOS</th></tr><tr><th>Keeps your files</th><td>Usually no, unless you set up persistence</td><td>Optional encrypted Persistent Storage</td><td>Yes</td><td>Yes</td></tr><tr><th>Encryption</th><td>Depends on setup</td><td>Persistent Storage is encrypted</td><td>Optional, chosen at install</td><td>LUKS2 home folder; system partitions are not encrypted</td></tr><tr><th>Main goal</th><td>Trying or installing Linux</td><td>Anonymity and leaving no trace</td><td>A daily computer</td><td>Carrying your own desktop</td></tr><tr><th>Limits</th><td>Changes can vanish at reboot</td><td>Traffic goes through Tor, which is slower</td><td>Tied to one computer</td><td>v0.1 preview; speed depends on the stick; no Secure Boot yet</td></tr></table></div><p>CarryOS is not an anonymity tool. If you need anonymity, use Tails. If one computer is all you use, a full install is usually faster.</p><div class="pager"><a class="next" href="install.html"><small>Next</small>Install</a></div></article></main>
+<footer class="bottom"><nav aria-label="Footer"><a href="install.html">Install</a><a href="encryption.html">Encryption</a><a href="troubleshooting.html">Troubleshooting</a><a href="faq.html">FAQ</a><a href="guide.html">Guide</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="changelog.html">Changelog</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><p>© CarryOS</p></footer>
 <script async="" data-goatcounter="https://carry.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 <script src="../assets/js/site.js"></script></body>
 </html>

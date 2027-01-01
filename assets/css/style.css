@@ -418,3 +418,5 @@ body.doc{color:var(--bone);font:400 17px/1.7 var(--sans);margin:0}
 .doc .langs a{color:var(--muted);font:500 14px var(--sans);padding:9px 12px;border-radius:9px}
 .doc .langs a:hover{color:var(--bone);background:var(--line)}.doc .langs a[aria-current]{color:#8cc4f5}
 @media(max-width:760px){.doc .langs div{right:auto;left:0}}
+
+.cmp{overflow-x:auto}.cmp table{border-collapse:collapse;min-width:620px;font-size:.9em}.cmp th,.cmp td{border:1px solid rgba(128,128,128,.35);padding:.5em .7em;text-align:left;vertical-align:top}

@@ -223,3 +223,5 @@ python3 -m http.server 8000
 
 Logolar ve yazı logosu proje sahibine aittir. Yazı tipleri (Inter, Lora) SIL OFL 1.1 lisanslıdır, bkz. [`assets/fonts/`](assets/fonts/).<br>
 The logos and wordmark belong to the project owner. The fonts (Inter, Lora) are licensed under SIL OFL 1.1, see [`assets/fonts/`](assets/fonts/).
+
+**Changelog:** [EN](https://carryos.github.io/pages/changelog.html) · [TR](https://carryos.github.io/pages/tr/changelog.html) · [DE](https://carryos.github.io/pages/de/changelog.html) · [ES](https://carryos.github.io/pages/es/changelog.html) · [Discussions](https://github.com/carryos/carryos.github.io/discussions)

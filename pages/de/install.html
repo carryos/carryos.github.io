@@ -4,13 +4,24 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>CarryOS auf einem USB-Stick installieren | CarryOS</title>
-<meta content="Das CarryOS-Image prüfen und unter Windows, Linux oder macOS auf einen USB-Stick schreiben." name="description"/>
+<title>CarryOS auf einem USB-Stick installieren | CarryOS Linux</title>
 <meta content="#1c1d1f" name="theme-color"/>
 <link href="../../assets/img/favicon.ico" rel="icon"/>
 <link href="../../assets/css/style.css" rel="stylesheet"/>
 <script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6968273160398959"></script>
-<link href="https://carryos.github.io/pages/install.html" hreflang="en" rel="alternate"/><link href="https://carryos.github.io/pages/tr/install.html" hreflang="tr" rel="alternate"/><link href="https://carryos.github.io/pages/de/install.html" hreflang="de" rel="alternate"/><link href="https://carryos.github.io/pages/es/install.html" hreflang="es" rel="alternate"/><link href="https://carryos.github.io/pages/install.html" hreflang="x-default" rel="alternate"/></head>
+<link rel="canonical" href="https://carryos.github.io/pages/de/install.html">
+<link rel="alternate" hreflang="en" href="https://carryos.github.io/pages/install.html">
+<link rel="alternate" hreflang="tr" href="https://carryos.github.io/pages/tr/install.html">
+<link rel="alternate" hreflang="de" href="https://carryos.github.io/pages/de/install.html">
+<link rel="alternate" hreflang="es" href="https://carryos.github.io/pages/es/install.html">
+<link rel="alternate" hreflang="x-default" href="https://carryos.github.io/pages/install.html">
+<meta name="description" content="CarryOS Linux (persistent USB): Das CarryOS-Image prüfen und unter Windows, Linux oder macOS auf einen USB-Stick schreiben.">
+<meta property="og:title" content="CarryOS auf einem USB-Stick installieren | CarryOS Linux">
+<meta property="og:description" content="CarryOS Linux (persistent USB): Das CarryOS-Image prüfen und unter Windows, Linux oder macOS auf einen USB-Stick schreiben.">
+<meta property="og:url" content="https://carryos.github.io/pages/de/install.html">
+<meta property="og:image" content="https://carryos.github.io/assets/img/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://carryos.github.io/"}, {"@type": "ListItem", "position": 2, "name": "CarryOS auf einem USB-Stick installieren", "item": "https://carryos.github.io/pages/de/install.html"}]}</script>
+</head>
 <body class="doc">
 <header class="top"><a class="brand" href="../../"><img alt="" height="30" src="../../assets/img/mark-nav.png" width="30"/><span>CarryOS</span></a><nav aria-label="Hauptmenü"><a href="guide.html">Anleitung</a><a aria-current="page" href="install.html">Installation</a><a href="troubleshooting.html">Fehlerbehebung</a><a href="faq.html">FAQ</a><a class="get" href="https://github.com/carryos/carryos.github.io/releases/latest">Herunterladen</a><details class="langs"><summary aria-label="Sprache"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"></path></svg><span>DE</span></summary><div><a data-lang="en" href="../install.html" hreflang="en" lang="en">English</a><a data-lang="tr" href="../tr/install.html" hreflang="tr" lang="tr">Türkçe</a><a data-lang="de" href="install.html" hreflang="de" lang="de" aria-current="true">Deutsch</a><a data-lang="es" href="../es/install.html" hreflang="es" lang="es">Español</a></div></details></nav></header>
 <main class="with-side"><aside><nav aria-label="Anleitung"><a href="guide.html">Übersicht</a><a aria-current="page" href="install.html">Installation</a><a href="first-steps.html">Erste Schritte</a><a href="encryption.html">Verschlüsselung</a><a href="troubleshooting.html">Fehlerbehebung</a><a href="faq.html">FAQ</a></nav></aside><article><h1>CarryOS auf einem USB-Stick installieren</h1>
@@ -33,8 +44,8 @@ shasum -a 256 carryos.img</pre>
 <h2>Erster Start</h2>
 <p>Starte mit eingestecktem Stick neu und wähle ihn im Boot-Menü. Der Assistent hilft dir beim Verbinden, fragt nach Benutzername und Passwort und erstellt dann den verschlüsselten Speicher. Währenddessen den Stick nicht abziehen und den Rechner nicht ausschalten.</p>
 <p>Diese Vorschauversion kann Fehlalarme anzeigen. Wenn du bei einer Warnung unsicher bist, brich ab und <a href="https://github.com/carryos/carryos.github.io/issues">melde den genauen Wortlaut</a>.</p>
-<div class="pager"><a class="prev" href="guide.html"><small>Zurück</small>Übersicht</a><a class="next" href="first-steps.html"><small>Weiter</small>Erste Schritte</a></div></article></main>
-<footer class="bottom"><nav aria-label="Fußzeile"><a href="install.html">Installation</a><a href="encryption.html">Verschlüsselung</a><a href="troubleshooting.html">Fehlerbehebung</a><a href="faq.html">FAQ</a><a href="guide.html">Anleitung</a><a href="about.html">Über uns</a><a href="contact.html">Kontakt</a><a href="privacy.html">Datenschutz</a><a href="terms.html">Nutzungsbedingungen</a></nav><p>© CarryOS</p></footer>
+<h2>Start und Hardware prüfen</h2><p>UEFI mit GPT wird unterstützt. Legacy-BIOS ist experimentell. Secure Boot ist noch in Arbeit; startet der Stick nicht, schalte Secure Boot in der Firmware aus. Nutzt Windows BitLocker, halte vorher den Wiederherstellungsschlüssel bereit.</p><p>Ein langsamer oder billiger Stick bremst das ganze System. Nimm USB 3.0 oder neuer von einer bekannten Marke und sichere deine Daten.</p><div class="pager"><a class="prev" href="guide.html"><small>Zurück</small>Übersicht</a><a class="next" href="first-steps.html"><small>Weiter</small>Erste Schritte</a></div></article></main>
+<footer class="bottom"><nav aria-label="Fußzeile"><a href="install.html">Installation</a><a href="encryption.html">Verschlüsselung</a><a href="troubleshooting.html">Fehlerbehebung</a><a href="faq.html">FAQ</a><a href="guide.html">Anleitung</a><a href="about.html">Über uns</a><a href="contact.html">Kontakt</a><a href="changelog.html">Änderungsprotokoll</a><a href="privacy.html">Datenschutz</a><a href="terms.html">Nutzungsbedingungen</a></nav><p>© CarryOS</p></footer>
 <script async="" data-goatcounter="https://carry.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
 <script src="../../assets/js/site.js"></script></body>
 </html>
