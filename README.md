@@ -203,6 +203,20 @@ If Windows uses BitLocker, have your recovery key ready before changing firmware
 
 Documentation: [Install](https://carryos.github.io/pages/install.html) · [Guide](https://carryos.github.io/pages/guide.html) · [Encryption](https://carryos.github.io/pages/encryption.html) · [Troubleshooting](https://carryos.github.io/pages/troubleshooting.html) · [Changelog](https://carryos.github.io/pages/changelog.html) · [Privacy](https://carryos.github.io/pages/privacy.html)
 
+## For AI Agents & Developers
+
+Plain-text and JSON copies of the docs and source, ready for AI agents and LLM tools:
+
+- [llms.txt](https://carryos.github.io/llms.txt)
+- [llms-full.txt](https://carryos.github.io/llms/llms-full.txt)
+- [llms-tr.txt](https://carryos.github.io/llms/llms-tr.txt)
+- [llms-de.txt](https://carryos.github.io/llms/llms-de.txt)
+- [llms-es.txt](https://carryos.github.io/llms/llms-es.txt)
+- [llms-source.txt](https://carryos.github.io/llms/llms-source.txt)
+- [llms-index.json](https://carryos.github.io/llms/llms-index.json)
+
+These are static snapshots: update them when pages or source files change.
+
 ## Contributing / Katkı
 
 Hata bildirirken CarryOS sürümünü, bilgisayar modelini, adımları ve ekrandaki mesajı yaz. Değişiklik için depoyu forkla, ayrı bir dal aç ve pull request gönder.<br>

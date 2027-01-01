@@ -1,0 +1,772 @@
+{
+ "name": "CarryOS Linux",
+ "site": "https://carryos.github.io/",
+ "repository": "https://github.com/carryos/carryos.github.io",
+ "license": "MIT",
+ "versions": {
+  "carryos": "1.0",
+  "carryos_writer": "1.2.0"
+ },
+ "image": {
+  "name": "CarryOS",
+  "version": "1.0",
+  "url": "https://www.archive.org/download/carryos.img/carryos.img.gz",
+  "sha256": "a755a7b463d025f0faed40a79cb6482a3396b20e14a934df26928f4df46ab873",
+  "size": 15032385536
+ },
+ "languages": [
+  "en",
+  "tr",
+  "de",
+  "es"
+ ],
+ "urls": [
+  "https://carryos.github.io/",
+  "https://carryos.github.io/pages/faq.html",
+  "https://carryos.github.io/pages/encryption.html",
+  "https://carryos.github.io/pages/about.html",
+  "https://carryos.github.io/pages/contact.html",
+  "https://carryos.github.io/pages/first-steps.html",
+  "https://carryos.github.io/pages/install.html",
+  "https://carryos.github.io/pages/privacy.html",
+  "https://carryos.github.io/pages/terms.html",
+  "https://carryos.github.io/pages/changelog.html",
+  "https://carryos.github.io/pages/guide.html",
+  "https://carryos.github.io/pages/troubleshooting.html",
+  "https://carryos.github.io/pages/tr/faq.html",
+  "https://carryos.github.io/pages/tr/encryption.html",
+  "https://carryos.github.io/pages/tr/about.html",
+  "https://carryos.github.io/pages/tr/contact.html",
+  "https://carryos.github.io/pages/tr/first-steps.html",
+  "https://carryos.github.io/pages/tr/install.html",
+  "https://carryos.github.io/pages/tr/privacy.html",
+  "https://carryos.github.io/pages/tr/terms.html",
+  "https://carryos.github.io/pages/tr/changelog.html",
+  "https://carryos.github.io/pages/tr/guide.html",
+  "https://carryos.github.io/pages/tr/troubleshooting.html",
+  "https://carryos.github.io/pages/de/faq.html",
+  "https://carryos.github.io/pages/de/encryption.html",
+  "https://carryos.github.io/pages/de/about.html",
+  "https://carryos.github.io/pages/de/contact.html",
+  "https://carryos.github.io/pages/de/first-steps.html",
+  "https://carryos.github.io/pages/de/install.html",
+  "https://carryos.github.io/pages/de/privacy.html",
+  "https://carryos.github.io/pages/de/terms.html",
+  "https://carryos.github.io/pages/de/changelog.html",
+  "https://carryos.github.io/pages/de/guide.html",
+  "https://carryos.github.io/pages/de/troubleshooting.html",
+  "https://carryos.github.io/pages/es/faq.html",
+  "https://carryos.github.io/pages/es/encryption.html",
+  "https://carryos.github.io/pages/es/about.html",
+  "https://carryos.github.io/pages/es/contact.html",
+  "https://carryos.github.io/pages/es/first-steps.html",
+  "https://carryos.github.io/pages/es/install.html",
+  "https://carryos.github.io/pages/es/privacy.html",
+  "https://carryos.github.io/pages/es/terms.html",
+  "https://carryos.github.io/pages/es/changelog.html",
+  "https://carryos.github.io/pages/es/guide.html",
+  "https://carryos.github.io/pages/es/troubleshooting.html"
+ ],
+ "files": [
+  {
+   "path": ".github/CODE_OF_CONDUCT.md",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/.github/CODE_OF_CONDUCT.md",
+   "bytes": 1019
+  },
+  {
+   "path": ".github/CONTRIBUTING.md",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/.github/CONTRIBUTING.md",
+   "bytes": 1517
+  },
+  {
+   "path": ".github/SECURITY.md",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/.github/SECURITY.md",
+   "bytes": 785
+  },
+  {
+   "path": ".github/workflows/build-win-linux.yml",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/.github/workflows/build-win-linux.yml",
+   "bytes": 5808
+  },
+  {
+   "path": ".github/workflows/build.yml",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/.github/workflows/build.yml",
+   "bytes": 6186
+  },
+  {
+   "path": ".nojekyll",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/.nojekyll",
+   "bytes": 0
+  },
+  {
+   "path": "404.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/404.html",
+   "bytes": 1634
+  },
+  {
+   "path": "LICENSE",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/LICENSE",
+   "bytes": 1064
+  },
+  {
+   "path": "README.md",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/README.md",
+   "bytes": 11562
+  },
+  {
+   "path": "ads.txt",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/ads.txt",
+   "bytes": 59
+  },
+  {
+   "path": "assets/css/style.css",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/css/style.css",
+   "bytes": 37007
+  },
+  {
+   "path": "assets/css/writer.css",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/css/writer.css",
+   "bytes": 3496
+  },
+  {
+   "path": "assets/fonts/Inter-LICENSE.txt",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/fonts/Inter-LICENSE.txt",
+   "bytes": 6267
+  },
+  {
+   "path": "assets/fonts/Inter-Medium.woff",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/fonts/Inter-Medium.woff",
+   "bytes": 26472
+  },
+  {
+   "path": "assets/fonts/Inter-Regular.woff",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/fonts/Inter-Regular.woff",
+   "bytes": 24600
+  },
+  {
+   "path": "assets/fonts/InterDisplay-Medium.woff",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/fonts/InterDisplay-Medium.woff",
+   "bytes": 26132
+  },
+  {
+   "path": "assets/fonts/InterDisplay-SemiBold.woff",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/fonts/InterDisplay-SemiBold.woff",
+   "bytes": 26532
+  },
+  {
+   "path": "assets/fonts/Lora-Italic.woff",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/fonts/Lora-Italic.woff",
+   "bytes": 43232
+  },
+  {
+   "path": "assets/fonts/README.txt",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/fonts/README.txt",
+   "bytes": 284
+  },
+  {
+   "path": "assets/img/apple-touch-icon.png",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/apple-touch-icon.png",
+   "bytes": 9383
+  },
+  {
+   "path": "assets/img/carryos-writer-usb.png",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/carryos-writer-usb.png",
+   "bytes": 29185
+  },
+  {
+   "path": "assets/img/carryos-writer-write.png",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/carryos-writer-write.png",
+   "bytes": 31984
+  },
+  {
+   "path": "assets/img/carryos-writer.png",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/carryos-writer.png",
+   "bytes": 33335
+  },
+  {
+   "path": "assets/img/dunes-far.svg",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/dunes-far.svg",
+   "bytes": 9704
+  },
+  {
+   "path": "assets/img/dunes-mid.svg",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/dunes-mid.svg",
+   "bytes": 9704
+  },
+  {
+   "path": "assets/img/dunes-near.svg",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/dunes-near.svg",
+   "bytes": 9703
+  },
+  {
+   "path": "assets/img/favicon-64.png",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/favicon-64.png",
+   "bytes": 3493
+  },
+  {
+   "path": "assets/img/favicon.ico",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/favicon.ico",
+   "bytes": 8345
+  },
+  {
+   "path": "assets/img/icon-192.png",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/icon-192.png",
+   "bytes": 10305
+  },
+  {
+   "path": "assets/img/icon-512.png",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/icon-512.png",
+   "bytes": 27802
+  },
+  {
+   "path": "assets/img/logo-mask.png",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/logo-mask.png",
+   "bytes": 15622
+  },
+  {
+   "path": "assets/img/logo.png",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/logo.png",
+   "bytes": 316717
+  },
+  {
+   "path": "assets/img/mark-nav.png",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/mark-nav.png",
+   "bytes": 7595
+  },
+  {
+   "path": "assets/img/noise.png",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/noise.png",
+   "bytes": 93622
+  },
+  {
+   "path": "assets/img/og-image.png",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/og-image.png",
+   "bytes": 336804
+  },
+  {
+   "path": "assets/img/readme-banner.png",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/readme-banner.png",
+   "bytes": 128723
+  },
+  {
+   "path": "assets/img/wordmark.png",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/wordmark.png",
+   "bytes": 221093
+  },
+  {
+   "path": "assets/img/writer-deck.gif",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/img/writer-deck.gif",
+   "bytes": 589586
+  },
+  {
+   "path": "assets/js/ads.js",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/js/ads.js",
+   "bytes": 4366
+  },
+  {
+   "path": "assets/js/config.js",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/js/config.js",
+   "bytes": 1350
+  },
+  {
+   "path": "assets/js/i18n.js",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/js/i18n.js",
+   "bytes": 41110
+  },
+  {
+   "path": "assets/js/main.js",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/js/main.js",
+   "bytes": 12121
+  },
+  {
+   "path": "assets/js/site.js",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/js/site.js",
+   "bytes": 3278
+  },
+  {
+   "path": "assets/js/writer.js",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/assets/js/writer.js",
+   "bytes": 3447
+  },
+  {
+   "path": "google7ceb9ee092f85c4f.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/google7ceb9ee092f85c4f.html",
+   "bytes": 53
+  },
+  {
+   "path": "index.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/index.html",
+   "bytes": 27065
+  },
+  {
+   "path": "latest.json",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/latest.json",
+   "bytes": 219
+  },
+  {
+   "path": "llms.txt",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/llms.txt",
+   "bytes": 5154
+  },
+  {
+   "path": "llms/llms-de.txt",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/llms/llms-de.txt",
+   "bytes": 17506
+  },
+  {
+   "path": "llms/llms-es.txt",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/llms/llms-es.txt",
+   "bytes": 17018
+  },
+  {
+   "path": "llms/llms-full.txt",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/llms/llms-full.txt",
+   "bytes": 45309
+  },
+  {
+   "path": "llms/llms-index.json",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/llms/llms-index.json"
+  },
+  {
+   "path": "llms/llms-source.txt",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/llms/llms-source.txt",
+   "bytes": 191307
+  },
+  {
+   "path": "llms/llms-tr.txt",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/llms/llms-tr.txt",
+   "bytes": 17648
+  },
+  {
+   "path": "pages/about.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/about.html",
+   "bytes": 4134
+  },
+  {
+   "path": "pages/changelog.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/changelog.html",
+   "bytes": 5347
+  },
+  {
+   "path": "pages/contact.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/contact.html",
+   "bytes": 4123
+  },
+  {
+   "path": "pages/de/about.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/de/about.html",
+   "bytes": 4249
+  },
+  {
+   "path": "pages/de/changelog.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/de/changelog.html",
+   "bytes": 5577
+  },
+  {
+   "path": "pages/de/contact.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/de/contact.html",
+   "bytes": 4330
+  },
+  {
+   "path": "pages/de/encryption.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/de/encryption.html",
+   "bytes": 6331
+  },
+  {
+   "path": "pages/de/faq.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/de/faq.html",
+   "bytes": 7515
+  },
+  {
+   "path": "pages/de/first-steps.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/de/first-steps.html",
+   "bytes": 5548
+  },
+  {
+   "path": "pages/de/guide.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/de/guide.html",
+   "bytes": 6177
+  },
+  {
+   "path": "pages/de/install.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/de/install.html",
+   "bytes": 8203
+  },
+  {
+   "path": "pages/de/privacy.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/de/privacy.html",
+   "bytes": 6475
+  },
+  {
+   "path": "pages/de/terms.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/de/terms.html",
+   "bytes": 4304
+  },
+  {
+   "path": "pages/de/troubleshooting.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/de/troubleshooting.html",
+   "bytes": 6499
+  },
+  {
+   "path": "pages/encryption.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/encryption.html",
+   "bytes": 5964
+  },
+  {
+   "path": "pages/es/about.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/es/about.html",
+   "bytes": 4288
+  },
+  {
+   "path": "pages/es/changelog.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/es/changelog.html",
+   "bytes": 5630
+  },
+  {
+   "path": "pages/es/contact.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/es/contact.html",
+   "bytes": 4318
+  },
+  {
+   "path": "pages/es/encryption.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/es/encryption.html",
+   "bytes": 6285
+  },
+  {
+   "path": "pages/es/faq.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/es/faq.html",
+   "bytes": 7400
+  },
+  {
+   "path": "pages/es/first-steps.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/es/first-steps.html",
+   "bytes": 5492
+  },
+  {
+   "path": "pages/es/guide.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/es/guide.html",
+   "bytes": 6115
+  },
+  {
+   "path": "pages/es/install.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/es/install.html",
+   "bytes": 8137
+  },
+  {
+   "path": "pages/es/privacy.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/es/privacy.html",
+   "bytes": 6356
+  },
+  {
+   "path": "pages/es/terms.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/es/terms.html",
+   "bytes": 4278
+  },
+  {
+   "path": "pages/es/troubleshooting.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/es/troubleshooting.html",
+   "bytes": 6431
+  },
+  {
+   "path": "pages/faq.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/faq.html",
+   "bytes": 7141
+  },
+  {
+   "path": "pages/first-steps.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/first-steps.html",
+   "bytes": 5212
+  },
+  {
+   "path": "pages/guide.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/guide.html",
+   "bytes": 5874
+  },
+  {
+   "path": "pages/install.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/install.html",
+   "bytes": 7755
+  },
+  {
+   "path": "pages/privacy.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/privacy.html",
+   "bytes": 5950
+  },
+  {
+   "path": "pages/terms.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/terms.html",
+   "bytes": 4068
+  },
+  {
+   "path": "pages/tr/about.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/tr/about.html",
+   "bytes": 4293
+  },
+  {
+   "path": "pages/tr/changelog.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/tr/changelog.html",
+   "bytes": 5512
+  },
+  {
+   "path": "pages/tr/contact.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/tr/contact.html",
+   "bytes": 4249
+  },
+  {
+   "path": "pages/tr/encryption.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/tr/encryption.html",
+   "bytes": 6479
+  },
+  {
+   "path": "pages/tr/faq.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/tr/faq.html",
+   "bytes": 7493
+  },
+  {
+   "path": "pages/tr/first-steps.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/tr/first-steps.html",
+   "bytes": 5182
+  },
+  {
+   "path": "pages/tr/guide.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/tr/guide.html",
+   "bytes": 6185
+  },
+  {
+   "path": "pages/tr/install.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/tr/install.html",
+   "bytes": 7733
+  },
+  {
+   "path": "pages/tr/privacy.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/tr/privacy.html",
+   "bytes": 6498
+  },
+  {
+   "path": "pages/tr/terms.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/tr/terms.html",
+   "bytes": 4270
+  },
+  {
+   "path": "pages/tr/troubleshooting.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/tr/troubleshooting.html",
+   "bytes": 6729
+  },
+  {
+   "path": "pages/troubleshooting.html",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/pages/troubleshooting.html",
+   "bytes": 6050
+  },
+  {
+   "path": "robots.txt",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/robots.txt",
+   "bytes": 71
+  },
+  {
+   "path": "site.webmanifest",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/site.webmanifest",
+   "bytes": 387
+  },
+  {
+   "path": "sitemap.xml",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/sitemap.xml",
+   "bytes": 4629
+  },
+  {
+   "path": "writer/carryos_writer.py",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/writer/carryos_writer.py",
+   "bytes": 69535
+  },
+  {
+   "path": "writer/make_icon.py",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/writer/make_icon.py",
+   "bytes": 576
+  },
+  {
+   "path": "writer/set_version.py",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/writer/set_version.py",
+   "bytes": 1077
+  },
+  {
+   "path": "writer/windows_version.txt",
+   "raw": "https://raw.githubusercontent.com/carryos/carryos.github.io/main/writer/windows_version.txt",
+   "bytes": 941
+  }
+ ],
+ "images": [
+  {
+   "path": "assets/img/apple-touch-icon.png",
+   "url": "https://carryos.github.io/assets/img/apple-touch-icon.png",
+   "bytes": 9383,
+   "width": 180,
+   "height": 180,
+   "alt": []
+  },
+  {
+   "path": "assets/img/carryos-writer-usb.png",
+   "url": "https://carryos.github.io/assets/img/carryos-writer-usb.png",
+   "bytes": 29185,
+   "width": 802,
+   "height": 765,
+   "alt": [
+    "CarryOS Writer: USB drive",
+    "USB drive selection",
+    "USB bellek seçimi",
+    "Auswahl des USB-Sticks",
+    "Selección de la memoria USB"
+   ]
+  },
+  {
+   "path": "assets/img/carryos-writer-write.png",
+   "url": "https://carryos.github.io/assets/img/carryos-writer-write.png",
+   "bytes": 31984,
+   "width": 802,
+   "height": 765,
+   "alt": [
+    "CarryOS Writer: Write",
+    "Writing progress",
+    "Yazma ilerlemesi",
+    "Schreibfortschritt",
+    "Progreso de grabación"
+   ]
+  },
+  {
+   "path": "assets/img/carryos-writer.png",
+   "url": "https://carryos.github.io/assets/img/carryos-writer.png",
+   "bytes": 33335,
+   "width": 802,
+   "height": 765,
+   "alt": [
+    "CarryOS Writer: Start",
+    "CarryOS Writer start screen showing CarryOS 1.0",
+    "CarryOS 1.0’ı gösteren CarryOS Writer başlangıç ekranı",
+    "Startbildschirm von CarryOS Writer mit CarryOS 1.0",
+    "Pantalla inicial de CarryOS Writer con CarryOS 1.0"
+   ]
+  },
+  {
+   "path": "assets/img/dunes-far.svg",
+   "url": "https://carryos.github.io/assets/img/dunes-far.svg",
+   "bytes": 9704,
+   "width": 2400,
+   "height": 420,
+   "alt": []
+  },
+  {
+   "path": "assets/img/dunes-mid.svg",
+   "url": "https://carryos.github.io/assets/img/dunes-mid.svg",
+   "bytes": 9704,
+   "width": 2400,
+   "height": 420,
+   "alt": []
+  },
+  {
+   "path": "assets/img/dunes-near.svg",
+   "url": "https://carryos.github.io/assets/img/dunes-near.svg",
+   "bytes": 9703,
+   "width": 2400,
+   "height": 420,
+   "alt": []
+  },
+  {
+   "path": "assets/img/favicon-64.png",
+   "url": "https://carryos.github.io/assets/img/favicon-64.png",
+   "bytes": 3493,
+   "width": 64,
+   "height": 64,
+   "alt": []
+  },
+  {
+   "path": "assets/img/favicon.ico",
+   "url": "https://carryos.github.io/assets/img/favicon.ico",
+   "bytes": 8345,
+   "width": 64,
+   "height": 64,
+   "alt": []
+  },
+  {
+   "path": "assets/img/icon-192.png",
+   "url": "https://carryos.github.io/assets/img/icon-192.png",
+   "bytes": 10305,
+   "width": 192,
+   "height": 192,
+   "alt": []
+  },
+  {
+   "path": "assets/img/icon-512.png",
+   "url": "https://carryos.github.io/assets/img/icon-512.png",
+   "bytes": 27802,
+   "width": 512,
+   "height": 512,
+   "alt": []
+  },
+  {
+   "path": "assets/img/logo-mask.png",
+   "url": "https://carryos.github.io/assets/img/logo-mask.png",
+   "bytes": 15622,
+   "width": 860,
+   "height": 1368,
+   "alt": []
+  },
+  {
+   "path": "assets/img/logo.png",
+   "url": "https://carryos.github.io/assets/img/logo.png",
+   "bytes": 316717,
+   "width": 860,
+   "height": 1368,
+   "alt": []
+  },
+  {
+   "path": "assets/img/mark-nav.png",
+   "url": "https://carryos.github.io/assets/img/mark-nav.png",
+   "bytes": 7595,
+   "width": 128,
+   "height": 128,
+   "alt": []
+  },
+  {
+   "path": "assets/img/noise.png",
+   "url": "https://carryos.github.io/assets/img/noise.png",
+   "bytes": 93622,
+   "width": 256,
+   "height": 256,
+   "alt": []
+  },
+  {
+   "path": "assets/img/og-image.png",
+   "url": "https://carryos.github.io/assets/img/og-image.png",
+   "bytes": 336804,
+   "width": 1200,
+   "height": 630,
+   "alt": []
+  },
+  {
+   "path": "assets/img/readme-banner.png",
+   "url": "https://carryos.github.io/assets/img/readme-banner.png",
+   "bytes": 128723,
+   "width": 1600,
+   "height": 440,
+   "alt": [
+    "CarryOS"
+   ]
+  },
+  {
+   "path": "assets/img/wordmark.png",
+   "url": "https://carryos.github.io/assets/img/wordmark.png",
+   "bytes": 221093,
+   "width": 936,
+   "height": 2016,
+   "alt": []
+  },
+  {
+   "path": "assets/img/writer-deck.gif",
+   "url": "https://carryos.github.io/assets/img/writer-deck.gif",
+   "bytes": 589586,
+   "width": 560,
+   "height": 535,
+   "alt": [
+    "CarryOS Writer in four steps: Start, USB drive, Write, Finish"
+   ]
+  }
+ ]
+}

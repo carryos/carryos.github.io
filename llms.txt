@@ -1,0 +1,70 @@
+# CarryOS Linux
+
+> A portable, Debian 13 based Linux with an encrypted home folder (LUKS2, argon2id) on a USB stick. MATE desktop, x86-64, MIT licensed. Preview release.
+
+## Versions (two separate products)
+- CarryOS (the system image): 1.0, 15032385536 bytes unpacked. Image: https://www.archive.org/download/carryos.img/carryos.img.gz
+  SHA-256 of the uncompressed image: a755a7b463d025f0faed40a79cb6482a3396b20e14a934df26928f4df46ab873. Source: https://carryos.github.io/latest.json
+- CarryOS Writer (the app that writes the image to USB; Windows and Linux): 1.2.0. Source: APP_VERSION in https://raw.githubusercontent.com/carryos/carryos.github.io/main/writer/carryos_writer.py
+
+## Key facts
+- Needs a USB stick of 16 GB or more. Writing erases the whole stick.
+- Only the home folder is encrypted; system partitions are not.
+- UEFI supported; legacy BIOS experimental; Secure Boot in progress.
+
+## Documentation for agents
+- [llms-full.txt](https://carryos.github.io/llms/llms-full.txt): README, home page, all English pages, license, policies, file tree, image catalog
+- [llms-tr.txt](https://carryos.github.io/llms/llms-tr.txt): all Turkish pages
+- [llms-de.txt](https://carryos.github.io/llms/llms-de.txt): all German pages
+- [llms-es.txt](https://carryos.github.io/llms/llms-es.txt): all Spanish pages
+- [llms-source.txt](https://carryos.github.io/llms/llms-source.txt): Writer source, workflows, site JS/CSS, robots.txt, manifest
+- [llms-index.json](https://carryos.github.io/llms/llms-index.json): metadata, versions, URLs, files, images
+
+## English
+- [Home](https://carryos.github.io/) (single URL; language switches in the browser)
+- [CarryOS guide | CarryOS Linux](https://carryos.github.io/pages/guide.html)
+- [Install CarryOS on a USB stick | CarryOS Linux](https://carryos.github.io/pages/install.html)
+- [First steps | CarryOS Linux](https://carryos.github.io/pages/first-steps.html)
+- [LUKS2 encryption in CarryOS | CarryOS Linux](https://carryos.github.io/pages/encryption.html)
+- [If CarryOS won’t boot | CarryOS Linux](https://carryos.github.io/pages/troubleshooting.html)
+- [Frequently asked questions | CarryOS Linux](https://carryos.github.io/pages/faq.html)
+- [Changelog | CarryOS Linux](https://carryos.github.io/pages/changelog.html)
+- [Privacy policy | CarryOS Linux](https://carryos.github.io/pages/privacy.html)
+
+## Türkçe
+- [CarryOS rehberi | CarryOS Linux](https://carryos.github.io/pages/tr/guide.html)
+- [CarryOS'u USB belleğe kurma | CarryOS Linux](https://carryos.github.io/pages/tr/install.html)
+- [İlk adımlar | CarryOS Linux](https://carryos.github.io/pages/tr/first-steps.html)
+- [CarryOS'ta LUKS2 şifreleme | CarryOS Linux](https://carryos.github.io/pages/tr/encryption.html)
+- [USB'den açılmıyorsa: sorun giderme | CarryOS Linux](https://carryos.github.io/pages/tr/troubleshooting.html)
+- [Sık sorulan sorular | CarryOS Linux](https://carryos.github.io/pages/tr/faq.html)
+- [Sürüm notları | CarryOS Linux](https://carryos.github.io/pages/tr/changelog.html)
+- [Gizlilik politikası | CarryOS Linux](https://carryos.github.io/pages/tr/privacy.html)
+
+## Deutsch
+- [CarryOS-Anleitung | CarryOS Linux](https://carryos.github.io/pages/de/guide.html)
+- [CarryOS auf einem USB-Stick installieren | CarryOS Linux](https://carryos.github.io/pages/de/install.html)
+- [Erste Schritte | CarryOS Linux](https://carryos.github.io/pages/de/first-steps.html)
+- [LUKS2-Verschlüsselung in CarryOS | CarryOS Linux](https://carryos.github.io/pages/de/encryption.html)
+- [Wenn CarryOS nicht startet | CarryOS Linux](https://carryos.github.io/pages/de/troubleshooting.html)
+- [Häufige Fragen | CarryOS Linux](https://carryos.github.io/pages/de/faq.html)
+- [Änderungsprotokoll | CarryOS Linux](https://carryos.github.io/pages/de/changelog.html)
+- [Datenschutzerklärung | CarryOS Linux](https://carryos.github.io/pages/de/privacy.html)
+
+## Español
+- [Guía de CarryOS | CarryOS Linux](https://carryos.github.io/pages/es/guide.html)
+- [Instalar CarryOS en una memoria USB | CarryOS Linux](https://carryos.github.io/pages/es/install.html)
+- [Primeros pasos | CarryOS Linux](https://carryos.github.io/pages/es/first-steps.html)
+- [Cifrado LUKS2 en CarryOS | CarryOS Linux](https://carryos.github.io/pages/es/encryption.html)
+- [Si CarryOS no arranca | CarryOS Linux](https://carryos.github.io/pages/es/troubleshooting.html)
+- [Preguntas frecuentes | CarryOS Linux](https://carryos.github.io/pages/es/faq.html)
+- [Registro de cambios | CarryOS Linux](https://carryos.github.io/pages/es/changelog.html)
+- [Política de privacidad | CarryOS Linux](https://carryos.github.io/pages/es/privacy.html)
+
+## GitHub
+- [Repository](https://github.com/carryos/carryos.github.io)
+- [Latest release](https://github.com/carryos/carryos.github.io/releases/latest)
+- [Issues](https://github.com/carryos/carryos.github.io/issues)
+- [README (raw)](https://raw.githubusercontent.com/carryos/carryos.github.io/main/README.md)
+- [Writer source (raw)](https://raw.githubusercontent.com/carryos/carryos.github.io/main/writer/carryos_writer.py)
+- [latest.json (raw)](https://raw.githubusercontent.com/carryos/carryos.github.io/main/latest.json)

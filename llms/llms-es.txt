@@ -1,0 +1,373 @@
+# CarryOS — Español
+
+Index: https://carryos.github.io/llms.txt
+
+---
+
+# Guía de CarryOS | CarryOS Linux
+URL: https://carryos.github.io/pages/es/guide.html
+
+## Guía de CarryOS
+
+CarryOS es un Linux portátil basado en Debian 13 que arranca desde una memoria USB. Estas páginas explican lo que conviene saber antes de probarlo.
+
+1. [**Instalar CarryOS** Descarga, verifica y graba la memoria.](https://carryos.github.io/pages/es/install.html)
+2. [**Primeros pasos** Red, actualizaciones, programas y apagado seguro.](https://carryos.github.io/pages/es/first-steps.html)
+3. [**Entender el cifrado** Qué protege LUKS2 y qué no.](https://carryos.github.io/pages/es/encryption.html)
+4. [**Resolver problemas de arranque** Teclas de arranque, Secure Boot, BIOS y Wi-Fi.](https://carryos.github.io/pages/es/troubleshooting.html)
+5. [**Respuestas rápidas** Seguridad del disco, coste, programas y navegador.](https://carryos.github.io/pages/es/faq.html)
+
+### ¿Cuál te conviene?
+
+|  | Live USB estándar | Tails | Instalación completa | CarryOS |
+|---|---|---|---|---|
+| Conserva archivos | Normalmente no, salvo con persistencia | Almacenamiento persistente cifrado opcional | Sí | Sí |
+| Cifrado | Según la configuración | El almacenamiento persistente va cifrado | Opcional al instalar | Carpeta personal con LUKS2; el sistema no se cifra |
+| Objetivo | Probar o instalar Linux | Anonimato sin dejar rastro | Equipo de diario | Llevar tu propio escritorio |
+| Límites | Los cambios pueden perderse al reiniciar | El tráfico pasa por Tor y es más lento | Ligado a un equipo | Versión previa v1.0; la velocidad depende de la memoria; aún sin Secure Boot |
+
+CarryOS no es una herramienta de anonimato; para eso usa Tails. Si usas un solo equipo, la instalación completa suele ser más rápida.
+
+---
+
+# Instalar CarryOS en una memoria USB | CarryOS Linux
+URL: https://carryos.github.io/pages/es/install.html
+
+## Instalar CarryOS en una memoria USB
+
+Necesitas una memoria USB de al menos 16 GB; se recomienda USB 3.0 o superior. Al grabar se borra todo su contenido, así que copia antes tus archivos a otro sitio.
+
+### Lo más fácil: CarryOS Writer
+
+Descarga CarryOS Writer para Windows o Linux desde [GitHub Releases](https://github.com/carryos/carryos.github.io/releases/latest). Solo muestra unidades USB, graba la imagen directamente en la memoria, la vuelve a leer y comprueba el SHA-256. La aplicación aún no está firmada: si Windows SmartScreen te avisa, elige «Más información» y luego «Ejecutar de todas formas».
+
+[![Pantalla inicial de CarryOS Writer con CarryOS 1.0](https://carryos.github.io/assets/img/carryos-writer.png)](https://carryos.github.io/assets/img/carryos-writer.png)
+
+Pantalla inicial de CarryOS Writer v1.2.0.
+
+[![Selección de la memoria USB](https://carryos.github.io/assets/img/carryos-writer-usb.png)](https://carryos.github.io/assets/img/carryos-writer-usb.png)
+
+Selección de la memoria USB
+
+[![Progreso de grabación](https://carryos.github.io/assets/img/carryos-writer-write.png)](https://carryos.github.io/assets/img/carryos-writer-write.png)
+
+Progreso de grabación
+
+La compilación para macOS está en pausa. En macOS puedes ejecutar `python3 writer/carryos_writer.py` desde el repositorio o grabar la imagen tú mismo.
+
+### De forma manual
+
+Descarga [carryos.img.gz](https://www.archive.org/download/carryos.img/carryos.img.gz) desde archive.org y descomprímelo. El archivo `carryos.img` descomprimido debe tener este SHA-256:
+
+```
+a755a7b463d025f0faed40a79cb6482a3396b20e14a934df26928f4df46ab873
+```
+
+```
+# Windows
+certutil -hashfile carryos.img SHA256
+# Linux
+sha256sum carryos.img
+# macOS
+shasum -a 256 carryos.img
+```
+
+Si no coincide, no la grabes. En Windows usa balenaEtcher o Rufus en modo DD. En Linux, localiza tu memoria con `lsblk` y sustituye `sdX`:
+
+```
+sudo dd if=carryos.img of=/dev/sdX bs=4M status=progress conv=fsync
+```
+
+Un nombre de dispositivo equivocado puede borrar el disco de tu ordenador.
+
+### Primer arranque
+
+Reinicia con la memoria conectada y elígela en el menú de arranque. El asistente te ayuda a conectarte, pide un nombre de usuario y una contraseña y después crea el almacenamiento cifrado. No desconectes la memoria ni apagues el equipo durante este paso.
+
+Esta versión preliminar puede mostrar falsos positivos. Si dudas de algún aviso, detente e [informa de su texto exacto](https://github.com/carryos/carryos.github.io/issues).
+
+### Comprobaciones de arranque y hardware
+
+Se admite UEFI con GPT. El BIOS heredado es experimental. Secure Boot aún está en desarrollo; si la memoria no arranca, desactívalo en el firmware. Si Windows usa BitLocker, ten a mano la clave de recuperación antes.
+
+Una memoria lenta o de baja calidad ralentiza todo el sistema. Elige USB 3.0 o superior de una marca conocida y haz copias.
+
+### ¿Qué herramienta usar?
+
+- **CarryOS Writer**: la opción por defecto. Descarga la imagen, la escribe y la verifica; necesitas conexión y permisos de administrador.
+- **balenaEtcher o Rufus (modo DD)**: si ya descargaste y descomprimiste `carryos.img`. Comprueba antes el SHA-256.
+- **dd**: para usuarios de Linux que dominen los nombres de dispositivo. No pide confirmación.
+
+---
+
+# Primeros pasos | CarryOS Linux
+URL: https://carryos.github.io/pages/es/first-steps.html
+
+## Primeros pasos
+
+Has terminado el asistente y estás en el escritorio MATE. Estas cuatro cosas merecen hacerse primero.
+
+### Conéctate a la red
+
+CarryOS usa NetworkManager: elige tu Wi-Fi en el panel o conecta un cable. En un ordenador nuevo puede que vuelva a pedirte la contraseña.
+
+### Actualiza el sistema
+
+Abre una terminal y ejecuta:
+
+```
+sudo apt update
+sudo apt upgrade
+```
+
+Hazlo con una conexión fiable y no retires la memoria mientras se instalan los paquetes.
+
+### Añade los programas que necesites
+
+CarryOS incluye el navegador ligero NetSurf. Hay miles de paquetes de Debian disponibles, por ejemplo un navegador más completo o una suite ofimática:
+
+```
+sudo apt install firefox-esr libreoffice
+```
+
+Los programas ocupan espacio en tu memoria y te acompañan al siguiente ordenador.
+
+### Apaga antes de desconectar
+
+Apaga siempre desde el menú y espera a que el ordenador se apague del todo. Retirar la memoria en marcha puede dañar tus archivos. Copia con regularidad lo importante en un segundo lugar.
+
+---
+
+# Cifrado LUKS2 en CarryOS | CarryOS Linux
+URL: https://carryos.github.io/pages/es/encryption.html
+
+## Cifrado LUKS2 en CarryOS
+
+CarryOS cifra tu carpeta personal con LUKS2, el estándar habitual de cifrado de discos en Linux. La clave se deriva con argon2id, lo que hace que cada intento de adivinar la contraseña cueste mucha memoria y tiempo de procesador.
+
+### Qué protege
+
+Si pierdes la memoria, los archivos de la zona cifrada y bloqueada no se pueden leer sin tu contraseña.
+
+### Qué no protege
+
+- Un programa malicioso que se ejecute mientras el almacenamiento está desbloqueado puede leer tus archivos.
+- Un keylogger físico o un firmware manipulado en un ordenador que no sea de confianza puede capturar tu contraseña.
+- Alguien con acceso físico podría modificar las particiones del sistema sin cifrar.
+- El cifrado no recupera los datos de una memoria estropeada.
+
+### Contraseña y copias de seguridad
+
+Una frase larga de palabras sin relación entre sí es segura y fácil de recordar. No la reutilices. Si la olvidas, los archivos quedan bloqueados. Las memorias USB fallan y se pierden, así que guarda una segunda copia de todo lo importante. Los usuarios avanzados pueden además copiar la cabecera LUKS con `cryptsetup luksHeaderBackup`; eso no sustituye a una copia de los archivos.
+
+### Cómo se conservan los datos cifrados
+
+Los archivos de tu carpeta personal se escriben cifrados en la memoria y siguen ahí tras reiniciar. La contraseña los desbloquea mientras el sistema funciona. Las particiones del sistema no se cifran: no guardes nada privado fuera de tu carpeta.
+
+### Si olvidas la contraseña
+
+No hay enlace de recuperación ni puerta trasera. Una copia de la cabecera LUKS también exige una contraseña válida cuando la hiciste. Sin ella, solo queda volver a escribir la imagen (se borra la memoria) y restaurar desde tu copia.
+
+---
+
+# Si CarryOS no arranca | CarryOS Linux
+URL: https://carryos.github.io/pages/es/troubleshooting.html
+
+## Si CarryOS no arranca
+
+CarryOS es una versión preliminar y no se garantiza que funcione en todos los equipos.
+
+### No se abre el menú de arranque
+
+Apaga del todo y, al encender, pulsa varias veces la tecla del fabricante. Las habituales son F12, F10, F9 y Esc; en los Mac con Intel mantén pulsada Opción.
+
+### La memoria no aparece o da errores
+
+- Prueba otro puerto USB, sin concentrador.
+- La compatibilidad con Secure Boot aún está en desarrollo, así que quizá tengas que desactivarlo. Si usas BitLocker, apunta antes tu clave de recuperación.
+- La compatibilidad con BIOS antiguo es experimental. Usa UEFI si puedes.
+- Comprueba la suma de verificación y vuelve a grabar la imagen.
+
+### Va lento
+
+La velocidad depende sobre todo de la memoria. Usa una memoria y un puerto USB 3.0.
+
+### No hay Wi-Fi
+
+Algunas tarjetas necesitan firmware adicional. Prueba antes con un cable o compartiendo la conexión del móvil por USB.
+
+### Se detiene al arrancar
+
+Comprueba que elegiste la entrada UEFI de la memoria en el menú. Un aviso «security violation» o un regreso inmediato al menú suele indicar Secure Boot. Si la pantalla se congela después, anota la última línea.
+
+### Señales de una memoria lenta o dañada
+
+Pausas largas al abrir programas, bloqueos al actualizar y escritura muy lenta apuntan a la memoria o al puerto. Con errores de lectura o verificación fallida, copia tus archivos y cámbiala.
+
+### Problemas frecuentes al escribir
+
+- No aparece la unidad: CarryOS Writer solo muestra discos USB. Vuelve a conectarla o prueba otro puerto.
+- Error de permisos: escribir requiere permisos de administrador (pkexec en Linux).
+- Falla la verificación: escribe de nuevo y, si no, prueba otra memoria.
+
+Al abrir una incidencia, indica el modelo del equipo, la versión de CarryOS y el mensaje exacto.
+
+---
+
+# Preguntas frecuentes | CarryOS Linux
+URL: https://carryos.github.io/pages/es/faq.html
+
+## Preguntas frecuentes
+
+**¿Toca el disco de mi ordenador?**
+
+CarryOS funciona desde la memoria USB y no está pensado para usar el disco interno. Aun así, elige el dispositivo correcto al grabar.
+
+**¿Cuesta algo?**
+
+No. La web se financia con anuncios.
+
+**¿Puedo instalar programas?**
+
+Sí. Ejecuta `sudo apt update` y después `sudo apt install nombre-del-paquete`.
+
+**¿Qué navegador incluye?**
+
+El ligero NetSurf. Instala con apt un navegador más completo para las aplicaciones web modernas.
+
+**¿Está listo para el uso diario?**
+
+Es una versión preliminar v1.0. No guardes en ella la única copia de archivos importantes.
+
+**¿Y si olvido la contraseña?**
+
+Los archivos cifrados no se pueden abrir. Volver a escribir la imagen borra la memoria, así que guarda copias aparte.
+
+**¿Funciona con Secure Boot?**
+
+Todavía no. El soporte está en desarrollo; desactiva Secure Boot si no arranca y ten a mano la clave de BitLocker.
+
+**Falló la escritura o la verificación. ¿Qué hago?**
+
+Reconecta la memoria, prueba otro puerto USB y escribe de nuevo. Si falla dos veces, usa otra memoria.
+
+---
+
+# Registro de cambios | CarryOS Linux
+URL: https://carryos.github.io/pages/es/changelog.html
+
+## CarryOS Linux: Registro de cambios
+
+Solo se incluyen datos comprobables.
+
+### CarryOS 1.0
+
+26 de noviembre de 2026
+
+Versión preliminar: base Debian 13, escritorio MATE, carpeta personal cifrada con LUKS2 (argon2id), arranque UEFI/GPT, BIOS heredada experimental.
+
+```
+SHA-256 a755a7b463d025f0faed40a79cb6482a3396b20e14a934df26928f4df46ab873
+```
+
+Manifiesto de descarga (latest.json): versión 1.0, 15.032.385.536 bytes.
+
+### CarryOS Writer v1.2.0
+
+Fecha de publicación: 28 de diciembre de 2026
+
+Primera versión: 26 de noviembre de 2026
+
+`writer/carryos_writer.py`
+
+[![Pantalla inicial de CarryOS Writer con CarryOS 1.0](https://carryos.github.io/assets/img/carryos-writer.png)](https://carryos.github.io/assets/img/carryos-writer.png)
+
+Pantalla inicial de CarryOS Writer v1.2.0.
+
+[![Selección de la memoria USB](https://carryos.github.io/assets/img/carryos-writer-usb.png)](https://carryos.github.io/assets/img/carryos-writer-usb.png)
+
+Selección de la memoria USB
+
+[![Progreso de grabación](https://carryos.github.io/assets/img/carryos-writer-write.png)](https://carryos.github.io/assets/img/carryos-writer-write.png)
+
+Progreso de grabación
+
+### Notas de desarrollo
+
+CarryOS Writer solo muestra unidades USB, descarga únicamente por https, graba la imagen sin archivo de imagen temporal y después la vuelve a leer y compara el SHA-256.
+
+---
+
+# Acerca de CarryOS | CarryOS Linux
+URL: https://carryos.github.io/pages/es/about.html
+
+## Acerca de CarryOS
+
+CarryOS trata de llevar tu propio escritorio en el bolsillo. Reúne en una memoria USB una base Debian 13, el escritorio MATE y una carpeta personal cifrada con LUKS2.
+
+### Estado
+
+Versión preliminar 0.1. El objetivo principal es UEFI, el BIOS antiguo es experimental y Secure Boot está en desarrollo.
+
+### Código fuente
+
+El proyecto está en [GitHub](https://github.com/carryos/carryos.github.io). Se publica bajo la licencia MIT.
+
+---
+
+# Contacto | CarryOS Linux
+URL: https://carryos.github.io/pages/es/contact.html
+
+## Contacto
+
+Para errores, sugerencias, correcciones y preguntas de privacidad, abre una incidencia en [GitHub](https://github.com/carryos/carryos.github.io/issues). Las incidencias son públicas, así que no incluyas contraseñas ni datos personales.
+
+Para comunicar una vulnerabilidad de seguridad en privado, escribe primero a [erenakayd@gmail.com](mailto:erenakayd@gmail.com), como indica la [política de seguridad](https://github.com/carryos/carryos.github.io/security/policy).
+
+---
+
+# Política de privacidad | CarryOS Linux
+URL: https://carryos.github.io/pages/es/privacy.html
+
+## Política de privacidad
+
+Última actualización: 1 de enero de 2027.
+
+### Datos recogidos
+
+El sitio no tiene cuentas ni formularios. Está alojado en GitHub Pages, y GitHub puede registrar datos técnicos, como direcciones IP, por seguridad. Las visitas se cuentan con GoatCounter, que no usa cookies. Tu elección de idioma puede guardarse en tu navegador.
+
+### Anuncios y cookies
+
+Este sitio usa Google AdSense. Proveedores externos, incluido Google, usan cookies para mostrar anuncios según tus visitas anteriores a este y otros sitios web. Las cookies publicitarias de Google permiten a Google y a sus socios mostrar anuncios basados en esas visitas.
+
+Puedes desactivar los anuncios personalizados en la [configuración de anuncios de Google](https://adssettings.google.com) y excluirte de otros proveedores en [aboutads.info](https://www.aboutads.info). Consulta [cómo usa Google los datos](https://policies.google.com/technologies/partner-sites). También puedes bloquear o borrar las cookies en tu navegador.
+
+### Estadísticas de uso anónimas en CarryOS Writer
+
+La aplicación tiene la casilla “Send anonymous usage statistics”, marcada por defecto. Mientras está marcada, se envían contadores a GoatCounter:
+
+- Eventos: abierta, iniciado, terminado, cancelado, fallido (con una categoría general del fallo)
+- Sistema operativo: Windows, Linux o macOS
+- Rango de tamaño de la USB (p. ej. “32gb”), solo tras una grabación correcta
+
+No se incluyen nombres de usuario o equipo, rutas, nombre de la unidad, marca, número de serie ni textos de error. Cada petición lleva la versión de la app y un identificador aleatorio; como cualquier petición web, llega al servidor desde tu dirección IP.
+
+El evento “abierta” se envía en cuanto aparece la primera ventana, antes de que puedas desmarcar la casilla. Para no enviar nada, inicia la app con `--no-stats` o define `CARRYOS_NO_STATS=1`.
+
+### Tus derechos
+
+Leyes como el RGPD o la KVKK pueden darte derechos sobre tus datos. Usa la [página de contacto](https://carryos.github.io/pages/es/contact.html).
+
+Anuncios y consentimiento: si nos visitas desde el EEE (incluidas España y Alemania), Reino Unido o Suiza, Google exige consentimiento para las cookies publicitarias, que se pide con un aviso (CMP) cuando hay anuncios activos. Otros servicios externos: las descargas vienen de GitHub y archive.org, que pueden registrar tu IP.
+
+---
+
+# Condiciones de uso | CarryOS Linux
+URL: https://carryos.github.io/pages/es/terms.html
+
+## Condiciones de uso
+
+CarryOS es software preliminar que se ofrece tal cual, sin garantía. Hacer copias de tus datos y grabar la imagen en el dispositivo correcto es responsabilidad tuya.
+
+Úsalo solo en ordenadores que tengas permiso para usar. El código de CarryOS se publica bajo la licencia MIT; los componentes de terceros tienen sus propias licencias. No nos hacemos responsables del contenido de los enlaces externos. En equipos del trabajo o del centro de estudios, pide permiso antes.

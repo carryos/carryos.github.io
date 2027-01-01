@@ -1,0 +1,373 @@
+# CarryOS — Deutsch
+
+Index: https://carryos.github.io/llms.txt
+
+---
+
+# CarryOS-Anleitung | CarryOS Linux
+URL: https://carryos.github.io/pages/de/guide.html
+
+## CarryOS-Anleitung
+
+CarryOS ist ein portables Linux auf Basis von Debian 13, das von einem USB-Stick startet. Diese Seiten erklären, was du vor dem Ausprobieren wissen solltest.
+
+1. [**CarryOS installieren** Herunterladen, prüfen und auf den Stick schreiben.](https://carryos.github.io/pages/de/install.html)
+2. [**Erste Schritte** Netzwerk, Updates, Programme und sicheres Herunterfahren.](https://carryos.github.io/pages/de/first-steps.html)
+3. [**Die Verschlüsselung verstehen** Was LUKS2 schützt und was nicht.](https://carryos.github.io/pages/de/encryption.html)
+4. [**Startprobleme beheben** Boot-Tasten, Secure Boot, BIOS und WLAN.](https://carryos.github.io/pages/de/troubleshooting.html)
+5. [**Kurze Antworten** Sicherheit der Festplatte, Kosten, Programme und Browser.](https://carryos.github.io/pages/de/faq.html)
+
+### Was passt zu dir?
+
+|  | Normaler Live-USB | Tails | Vollinstallation | CarryOS |
+|---|---|---|---|---|
+| Behält Dateien | Meist nein, außer mit eingerichteter Persistenz | Optionaler verschlüsselter Persistent Storage | Ja | Ja |
+| Verschlüsselung | Je nach Einrichtung | Persistent Storage ist verschlüsselt | Bei der Installation wählbar | Home-Ordner mit LUKS2; Systempartitionen unverschlüsselt |
+| Hauptzweck | Linux testen oder installieren | Anonymität ohne Spuren | Alltagsrechner | Den eigenen Desktop mitnehmen |
+| Grenzen | Änderungen können beim Neustart verloren gehen | Verkehr läuft über Tor und ist langsamer | An einen Rechner gebunden | v1.0-Vorschau; Tempo hängt vom Stick ab; noch kein Secure Boot |
+
+CarryOS ist kein Anonymitätswerkzeug. Dafür nimm Tails. Wer nur einen Rechner nutzt, ist mit einer Vollinstallation meist schneller.
+
+---
+
+# CarryOS auf einem USB-Stick installieren | CarryOS Linux
+URL: https://carryos.github.io/pages/de/install.html
+
+## CarryOS auf einem USB-Stick installieren
+
+Du brauchst einen USB-Stick mit mindestens 16 GB; empfohlen wird USB 3.0 oder neuer. Beim Schreiben wird alles darauf gelöscht, sichere deine Dateien also vorher woanders.
+
+### Am einfachsten: CarryOS Writer
+
+Lade CarryOS Writer für Windows oder Linux von [GitHub Releases](https://github.com/carryos/carryos.github.io/releases/latest) herunter. Er listet nur USB-Laufwerke auf, schreibt das Image direkt auf den Stick, liest es danach zurück und prüft die SHA-256-Summe. Die App ist noch nicht code-signiert: Wenn Windows SmartScreen warnt, wähle „Weitere Informationen“ und dann „Trotzdem ausführen“.
+
+[![Startbildschirm von CarryOS Writer mit CarryOS 1.0](https://carryos.github.io/assets/img/carryos-writer.png)](https://carryos.github.io/assets/img/carryos-writer.png)
+
+Startbildschirm von CarryOS Writer v1.2.0.
+
+[![Auswahl des USB-Sticks](https://carryos.github.io/assets/img/carryos-writer-usb.png)](https://carryos.github.io/assets/img/carryos-writer-usb.png)
+
+Auswahl des USB-Sticks
+
+[![Schreibfortschritt](https://carryos.github.io/assets/img/carryos-writer-write.png)](https://carryos.github.io/assets/img/carryos-writer-write.png)
+
+Schreibfortschritt
+
+Der macOS-Build ist pausiert. Unter macOS kannst du `python3 writer/carryos_writer.py` aus dem Repository starten oder das Image selbst schreiben.
+
+### Manuell
+
+Lade [carryos.img.gz](https://www.archive.org/download/carryos.img/carryos.img.gz) von archive.org herunter und entpacke die Datei. Die entpackte `carryos.img` sollte diese SHA-256-Summe haben:
+
+```
+a755a7b463d025f0faed40a79cb6482a3396b20e14a934df26928f4df46ab873
+```
+
+```
+# Windows
+certutil -hashfile carryos.img SHA256
+# Linux
+sha256sum carryos.img
+# macOS
+shasum -a 256 carryos.img
+```
+
+Weicht die Summe ab, schreibe das Image nicht. Unter Windows nimm balenaEtcher oder Rufus im DD-Modus. Unter Linux suchst du deinen Stick mit `lsblk` und ersetzt `sdX`:
+
+```
+sudo dd if=carryos.img of=/dev/sdX bs=4M status=progress conv=fsync
+```
+
+Ein falscher Gerätename kann die Festplatte deines Rechners löschen.
+
+### Erster Start
+
+Starte mit eingestecktem Stick neu und wähle ihn im Boot-Menü. Der Assistent hilft dir beim Verbinden, fragt nach Benutzername und Passwort und erstellt dann den verschlüsselten Speicher. Währenddessen den Stick nicht abziehen und den Rechner nicht ausschalten.
+
+Diese Vorschauversion kann Fehlalarme anzeigen. Wenn du bei einer Warnung unsicher bist, brich ab und [melde den genauen Wortlaut](https://github.com/carryos/carryos.github.io/issues).
+
+### Start und Hardware prüfen
+
+UEFI mit GPT wird unterstützt. Legacy-BIOS ist experimentell. Secure Boot ist noch in Arbeit; startet der Stick nicht, schalte Secure Boot in der Firmware aus. Nutzt Windows BitLocker, halte vorher den Wiederherstellungsschlüssel bereit.
+
+Ein langsamer oder billiger Stick bremst das ganze System. Nimm USB 3.0 oder neuer von einer bekannten Marke und sichere deine Daten.
+
+### Welches Schreibwerkzeug?
+
+- **CarryOS Writer**: die Standardwahl. Lädt das Image, schreibt und prüft es; Internet und Administratorrechte sind nötig.
+- **balenaEtcher oder Rufus (DD-Modus)**: wenn du `carryos.img` schon geladen und entpackt hast. Prüfe vorher die SHA-256.
+- **dd**: für Linux-Nutzer, die Gerätenamen sicher kennen. Es fragt nicht nach.
+
+---
+
+# Erste Schritte | CarryOS Linux
+URL: https://carryos.github.io/pages/de/first-steps.html
+
+## Erste Schritte
+
+Du hast den Assistenten abgeschlossen und bist auf dem MATE-Desktop. Diese vier Dinge lohnen sich zuerst.
+
+### Mit dem Netzwerk verbinden
+
+CarryOS nutzt NetworkManager: Wähle dein WLAN in der Leiste aus oder stecke ein Kabel ein. Auf einem neuen Rechner wird das Passwort eventuell erneut abgefragt.
+
+### System aktualisieren
+
+Öffne ein Terminal und führe aus:
+
+```
+sudo apt update
+sudo apt upgrade
+```
+
+Mach das mit einer zuverlässigen Verbindung und zieh den Stick nicht ab, während Pakete installiert werden.
+
+### Benötigte Programme hinzufügen
+
+CarryOS bringt den schlanken Browser NetSurf mit. Tausende Debian-Pakete stehen bereit, zum Beispiel ein vollwertiger Browser oder eine Office-Suite:
+
+```
+sudo apt install firefox-esr libreoffice
+```
+
+Programme belegen Platz auf deinem Stick und sind auch am nächsten Rechner dabei.
+
+### Vor dem Abziehen herunterfahren
+
+Schalte immer über das Menü aus und warte, bis der Rechner wirklich aus ist. Einen laufenden Stick abzuziehen kann deine Dateien beschädigen. Kopiere wichtige Arbeit regelmäßig an einen zweiten Ort.
+
+---
+
+# LUKS2-Verschlüsselung in CarryOS | CarryOS Linux
+URL: https://carryos.github.io/pages/de/encryption.html
+
+## LUKS2-Verschlüsselung in CarryOS
+
+CarryOS verschlüsselt deinen Home-Ordner mit LUKS2, dem gängigen Standard für Festplattenverschlüsselung unter Linux. Der Schlüssel wird mit argon2id abgeleitet, wodurch jeder Rateversuch viel Speicher und Rechenzeit kostet.
+
+### Was sie schützt
+
+Verlierst du den Stick, können die Dateien im gesperrten verschlüsselten Bereich ohne dein Passwort nicht gelesen werden.
+
+### Was sie nicht schützt
+
+- Schadsoftware, die läuft, während dein Speicher entsperrt ist, kann deine Dateien lesen.
+- Ein Hardware-Keylogger oder manipulierte Firmware auf einem fremden Rechner kann dein Passwort abfangen.
+- Wer physischen Zugriff hat, könnte die unverschlüsselten Systempartitionen verändern.
+- Verschlüsselung bringt keine Daten von einem defekten Stick zurück.
+
+### Passwort und Backups
+
+Eine lange Passphrase aus zusammenhanglosen Wörtern ist stark und leicht zu merken. Verwende sie nirgends sonst. Vergisst du sie, bleiben die Dateien gesperrt. USB-Sticks gehen kaputt und verloren, also bewahre von allem Wichtigen eine zweite Kopie auf. Fortgeschrittene können zusätzlich den LUKS-Header mit `cryptsetup luksHeaderBackup` sichern; das ersetzt keine Dateisicherung.
+
+### So bleibt Verschlüsseltes erhalten
+
+Dateien im Home-Ordner werden verschlüsselt auf den Stick geschrieben und sind nach einem Neustart noch da. Das Passwort entsperrt sie im laufenden System. Die Systempartitionen sind unverschlüsselt, also speichere Privates nur im Home-Ordner.
+
+### Wenn du das Passwort vergisst
+
+Es gibt keinen Zurücksetzen-Link und keine Hintertür. Auch eine Sicherung des LUKS-Headers braucht ein Passwort, das beim Sichern gültig war. Sonst bleibt nur, das Image neu zu schreiben (der Stick wird gelöscht) und die Dateien aus deinem Backup zurückzuholen.
+
+---
+
+# Wenn CarryOS nicht startet | CarryOS Linux
+URL: https://carryos.github.io/pages/de/troubleshooting.html
+
+## Wenn CarryOS nicht startet
+
+CarryOS ist eine Vorschauversion und funktioniert nicht garantiert auf jedem Rechner.
+
+### Das Boot-Menü öffnet sich nicht
+
+Schalte den Rechner ganz aus und tippe beim Starten wiederholt auf die Taste des Herstellers. Üblich sind F12, F10, F9 und Esc; bei Intel-Macs hältst du die Wahltaste (Option) gedrückt.
+
+### Der Stick fehlt oder zeigt Fehler
+
+- Probiere einen anderen USB-Anschluss, ohne Hub.
+- Die Secure-Boot-Unterstützung ist noch in Arbeit, daher musst du es eventuell abschalten. Wenn du BitLocker nutzt, notiere vorher deinen Wiederherstellungsschlüssel.
+- Die Unterstützung für altes BIOS ist experimentell. Nutze nach Möglichkeit UEFI.
+- Prüfe die Prüfsumme und schreibe das Image neu.
+
+### Es fühlt sich langsam an
+
+Das Tempo hängt vor allem vom Stick ab. Nimm einen USB-3.0-Stick und -Anschluss.
+
+### Kein WLAN
+
+Manche Karten brauchen zusätzliche Firmware. Versuche zuerst ein Kabel oder USB-Tethering über das Handy.
+
+### Der Start bricht ab
+
+Prüfe, ob du im Boot-Menü den UEFI-Eintrag des Sticks gewählt hast. Eine Meldung „Security violation“ oder ein sofortiger Sprung zurück ins Menü deutet meist auf Secure Boot. Friert der Bildschirm später ein, notiere die letzte Zeile.
+
+### Anzeichen für einen langsamen oder defekten Stick
+
+Lange Pausen beim Öffnen von Programmen, Hänger bei Updates und sehr langsames Schreiben sprechen für Stick oder Port. Bei Lesefehlern oder fehlgeschlagener Prüfung erst Dateien sichern, dann den Stick ersetzen.
+
+### Häufige Schreibprobleme
+
+- Kein Laufwerk sichtbar: CarryOS Writer zeigt nur USB-Datenträger. Stick neu einstecken oder anderen Port nehmen.
+- Rechtefehler: Zum Schreiben sind Administratorrechte nötig (unter Linux pkexec).
+- Prüfung schlägt fehl: erneut schreiben, dann anderen Stick testen.
+
+Nenne in einem Issue das Computermodell, die CarryOS-Version und die genaue Meldung.
+
+---
+
+# Häufige Fragen | CarryOS Linux
+URL: https://carryos.github.io/pages/de/faq.html
+
+## Häufige Fragen
+
+**Greift es auf die Festplatte meines Rechners zu?**
+
+CarryOS läuft vom USB-Stick und ist nicht dafür gedacht, die interne Festplatte zu nutzen. Wähle beim Schreiben trotzdem das richtige Gerät.
+
+**Kostet es etwas?**
+
+Nein. Die Website finanziert sich durch Werbung.
+
+**Kann ich Programme installieren?**
+
+Ja. Führe `sudo apt update` und dann `sudo apt install paketname` aus.
+
+**Welcher Browser ist dabei?**
+
+Der schlanke NetSurf. Für moderne Web-Apps installiere mit apt einen vollwertigen Browser.
+
+**Ist es für den Alltag bereit?**
+
+Es ist eine Vorschauversion (v1.0). Bewahre darauf nicht die einzige Kopie wichtiger Dateien auf.
+
+**Was, wenn ich mein Passwort vergesse?**
+
+Die verschlüsselten Dateien lassen sich nicht öffnen. Neu schreiben löscht den Stick, halte also getrennte Backups.
+
+**Funktioniert Secure Boot?**
+
+Noch nicht. Die Unterstützung ist in Arbeit; schalte Secure Boot aus, falls der Stick nicht startet, und halte den BitLocker-Schlüssel bereit.
+
+**Schreiben oder Prüfen ist fehlgeschlagen. Was nun?**
+
+Stick neu einstecken, anderen USB-Port nehmen und erneut schreiben. Scheitert es zweimal, nimm einen anderen Stick.
+
+---
+
+# Änderungsprotokoll | CarryOS Linux
+URL: https://carryos.github.io/pages/de/changelog.html
+
+## CarryOS Linux: Änderungsprotokoll
+
+Aufgeführt sind nur überprüfbare Angaben.
+
+### CarryOS 1.0
+
+26. November 2026
+
+Vorschau: Debian-13-Basis, MATE-Desktop, mit LUKS2 (argon2id) verschlüsseltes Home, UEFI/GPT-Start, experimentelles Legacy-BIOS.
+
+```
+SHA-256 a755a7b463d025f0faed40a79cb6482a3396b20e14a934df26928f4df46ab873
+```
+
+Download-Manifest (latest.json): Version 1.0, 15.032.385.536 Bytes.
+
+### CarryOS Writer v1.2.0
+
+Veröffentlichung: 28. Dezember 2026
+
+Erste Version: 26. November 2026
+
+`writer/carryos_writer.py`
+
+[![Startbildschirm von CarryOS Writer mit CarryOS 1.0](https://carryos.github.io/assets/img/carryos-writer.png)](https://carryos.github.io/assets/img/carryos-writer.png)
+
+Startbildschirm von CarryOS Writer v1.2.0.
+
+[![Auswahl des USB-Sticks](https://carryos.github.io/assets/img/carryos-writer-usb.png)](https://carryos.github.io/assets/img/carryos-writer-usb.png)
+
+Auswahl des USB-Sticks
+
+[![Schreibfortschritt](https://carryos.github.io/assets/img/carryos-writer-write.png)](https://carryos.github.io/assets/img/carryos-writer-write.png)
+
+Schreibfortschritt
+
+### Entwicklernotizen
+
+CarryOS Writer listet nur USB-Laufwerke, lädt nur über https, überträgt das Image ohne temporäre Image-Datei auf den Stick, liest es dann zurück und vergleicht die SHA-256-Summe.
+
+---
+
+# Über CarryOS | CarryOS Linux
+URL: https://carryos.github.io/pages/de/about.html
+
+## Über CarryOS
+
+Bei CarryOS geht es darum, den eigenen Desktop in der Tasche zu tragen. Es vereint eine Debian-13-Basis, den MATE-Desktop und einen mit LUKS2 verschlüsselten Home-Ordner auf einem USB-Stick.
+
+### Stand
+
+Vorschauversion 0.1. Das Hauptziel ist UEFI, altes BIOS ist experimentell und Secure Boot in Arbeit.
+
+### Quellcode
+
+Das Projekt liegt auf [GitHub](https://github.com/carryos/carryos.github.io). Es steht unter der MIT-Lizenz.
+
+---
+
+# Kontakt | CarryOS Linux
+URL: https://carryos.github.io/pages/de/contact.html
+
+## Kontakt
+
+Für Fehler, Vorschläge, Korrekturen und Datenschutzfragen eröffne ein Issue auf [GitHub](https://github.com/carryos/carryos.github.io/issues). Issues sind öffentlich, also keine Passwörter oder persönlichen Daten angeben.
+
+Um eine Sicherheitslücke vertraulich zu melden, schreibe zuerst wie in der [Sicherheitsrichtlinie](https://github.com/carryos/carryos.github.io/security/policy) beschrieben eine E-Mail an [erenakayd@gmail.com](mailto:erenakayd@gmail.com).
+
+---
+
+# Datenschutzerklärung | CarryOS Linux
+URL: https://carryos.github.io/pages/de/privacy.html
+
+## Datenschutzerklärung
+
+Zuletzt aktualisiert am 1. Januar 2027.
+
+### Erhobene Daten
+
+Die Website hat keine Konten und keine Formulare. Sie wird auf GitHub Pages gehostet, und GitHub kann aus Sicherheitsgründen technische Daten wie IP-Adressen protokollieren. Besuche werden mit GoatCounter gezählt, das keine Cookies verwendet. Deine Sprachwahl kann in deinem Browser gespeichert werden.
+
+### Werbung und Cookies
+
+Diese Website verwendet Google AdSense. Drittanbieter, darunter Google, verwenden Cookies, um Anzeigen auf Grundlage deiner früheren Besuche auf dieser und anderen Websites auszuliefern. Die Werbe-Cookies von Google ermöglichen es Google und seinen Partnern, auf Basis dieser Besuche Anzeigen zu schalten.
+
+Personalisierte Werbung kannst du in den [Google-Anzeigeneinstellungen](https://adssettings.google.com) deaktivieren und anderen Anbietern unter [aboutads.info](https://www.aboutads.info) widersprechen. Lies auch, [wie Google Daten verwendet](https://policies.google.com/technologies/partner-sites). Cookies kannst du außerdem in deinem Browser blockieren oder löschen.
+
+### Anonyme Nutzungsstatistik in CarryOS Writer
+
+Die App hat ein standardmäßig angehaktes Kästchen „Send anonymous usage statistics“. Solange es angehakt ist, werden Zähler an GoatCounter gesendet:
+
+- Ereignisse: geöffnet, gestartet, fertig, abgebrochen, fehlgeschlagen (mit allgemeiner Fehlerkategorie)
+- Betriebssystem: Windows, Linux oder macOS
+- USB-Größenbereich (z. B. „32gb“), nur nach erfolgreichem Schreiben
+
+Benutzer- oder Computername, Dateipfad, Laufwerksname, Marke, Seriennummer und Fehlertext werden nicht mitgeschickt. Jede Anfrage enthält die App-Version und ein zufälliges Token; wie jede Web-Anfrage erreicht sie den Server von deiner IP-Adresse.
+
+Das Ereignis „geöffnet“ wird gesendet, sobald das erste Fenster erscheint, also bevor du den Haken entfernen kannst. Damit gar nichts gesendet wird, starte die App mit `--no-stats` oder setze `CARRYOS_NO_STATS=1`.
+
+### Deine Rechte
+
+Gesetze wie die DSGVO oder das KVKK können dir Rechte an deinen Daten geben. Nutze dafür die [Kontaktseite](https://carryos.github.io/pages/de/contact.html).
+
+Werbung und Einwilligung: Für Besuche aus dem EWR (etwa Deutschland und Spanien), dem Vereinigten Königreich oder der Schweiz verlangt Google eine Einwilligung für Werbe-Cookies, die bei aktiver Werbung über einen Consent-Dialog (CMP) eingeholt wird. Weitere externe Dienste: Downloads kommen von GitHub und archive.org, die deine IP-Adresse protokollieren können.
+
+---
+
+# Nutzungsbedingungen | CarryOS Linux
+URL: https://carryos.github.io/pages/de/terms.html
+
+## Nutzungsbedingungen
+
+CarryOS ist eine Vorschausoftware und wird ohne Gewährleistung so bereitgestellt, wie sie ist. Für die Sicherung deiner Daten und das Schreiben des Images auf das richtige Gerät bist du selbst verantwortlich.
+
+Verwende es nur auf Rechnern, die du nutzen darfst. Der Code von CarryOS steht unter der MIT-Lizenz; Komponenten von Dritten haben eigene Lizenzen. Für die Inhalte externer Links übernehmen wir keine Verantwortung. Auf Firmen- oder Schulrechnern frage vorher die Administration.

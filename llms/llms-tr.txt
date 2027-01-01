@@ -1,0 +1,387 @@
+# CarryOS — Türkçe
+
+Index: https://carryos.github.io/llms.txt
+
+---
+
+# CarryOS rehberi | CarryOS Linux
+URL: https://carryos.github.io/pages/tr/guide.html
+
+## CarryOS rehberi
+
+CarryOS, bir USB bellekten açılan, Debian 13 tabanlı taşınabilir bir Linux. Bu rehber onu denemeden önce bilmen gerekenleri sırayla anlatır.
+
+1. [**CarryOS'u USB belleğe kurma** CarryOS Writer ile ya da elle USB belleğe kurulum.](https://carryos.github.io/pages/tr/install.html)
+2. [**İlk adımlar** İlk açılıştan sonra ağ, güncelleme, program ve yedek.](https://carryos.github.io/pages/tr/first-steps.html)
+3. [**CarryOS'ta LUKS2 şifreleme** LUKS2 ile şifreli ev dizini neyi korur, neyi korumaz ve verini nasıl yedeklersin.](https://carryos.github.io/pages/tr/encryption.html)
+4. [**USB'den açılmıyorsa: sorun giderme** Boot menüsü tuşları, Secure Boot, eski BIOS, yavaşlık ve Wi-Fi sorunları için çözümler.](https://carryos.github.io/pages/tr/troubleshooting.html)
+5. [**Sık sorulan sorular** CarryOS hakkında sık sorulan sorular ve kısa cevapları.](https://carryos.github.io/pages/tr/faq.html)
+
+### Hangisi sana uygun?
+
+|  | Standart Live USB | Tails | Tam disk kurulumu | CarryOS |
+|---|---|---|---|---|
+| Dosyaları saklar mı | Kalıcılık kurmadıkça genelde hayır | İsteğe bağlı şifreli Kalıcı Depolama | Evet | Evet |
+| Şifreleme | Kuruluma bağlı | Kalıcı Depolama şifreli | Kurulumda isteğe bağlı | LUKS2 ev dizini; sistem bölümleri şifreli değil |
+| Asıl amaç | Linux denemek ya da kurmak | Anonimlik ve iz bırakmamak | Günlük bilgisayar | Kendi masaüstünü taşımak |
+| Sınırlar | Değişiklikler yeniden başlatınca silinebilir | Trafik Tor’dan geçer, daha yavaştır | Tek bilgisayara bağlı | v1.0 önizleme; hız belleğe bağlı; Secure Boot henüz yok |
+
+CarryOS bir anonimlik aracı değildir. Anonimlik gerekiyorsa Tails kullan. Tek bilgisayar kullanıyorsan tam kurulum genelde daha hızlıdır.
+
+---
+
+# CarryOS'u USB belleğe kurma | CarryOS Linux
+URL: https://carryos.github.io/pages/tr/install.html
+
+## CarryOS'u USB belleğe kurma
+
+En az 16 GB bir bellek gerekir; USB 3.0 önerilir. Yazma işlemi bellekteki her şeyi siler.
+
+### En kolayı: CarryOS Writer
+
+Windows ya da Linux uygulamasını [GitHub Releases](https://github.com/carryos/carryos.github.io/releases/latest) sayfasından indir. Yalnızca USB sürücüleri listeler, imajı doğrudan belleğe yazar ve geri okuyup SHA-256 ile doğrular. SmartScreen uyarırsa "Daha fazla bilgi", sonra "Yine de çalıştır" de.
+
+[![CarryOS 1.0’ı gösteren CarryOS Writer başlangıç ekranı](https://carryos.github.io/assets/img/carryos-writer.png)](https://carryos.github.io/assets/img/carryos-writer.png)
+
+CarryOS Writer v1.2.0 başlangıç ekranı.
+
+[![USB bellek seçimi](https://carryos.github.io/assets/img/carryos-writer-usb.png)](https://carryos.github.io/assets/img/carryos-writer-usb.png)
+
+USB bellek seçimi
+
+[![Yazma ilerlemesi](https://carryos.github.io/assets/img/carryos-writer-write.png)](https://carryos.github.io/assets/img/carryos-writer-write.png)
+
+Yazma ilerlemesi
+
+macOS derlemesi duraklatıldı. Depodan `python3 writer/carryos_writer.py` çalıştırabilirsin.
+
+### Elle kurulum
+
+[carryos.img.gz](https://www.archive.org/download/carryos.img/carryos.img.gz) dosyasını indir ve aç. Açılmış `carryos.img` dosyasının SHA-256 değeri şu olmalı:
+
+```
+a755a7b463d025f0faed40a79cb6482a3396b20e14a934df26928f4df46ab873
+```
+
+Windows'ta balenaEtcher ya da DD modunda Rufus kullan. Linux'ta `lsblk` ile belleğini bul ve `sdX` yerine yaz:
+
+```
+sudo dd if=carryos.img of=/dev/sdX bs=4M status=progress conv=fsync
+```
+
+### İlk açılış
+
+Boot menüsünden USB'yi seç. Sihirbaz ağa bağlanmana yardım eder, kullanıcı adı ve şifre ister, şifreli depolamayı oluşturur. Bu sırada belleği çıkarma.
+
+### Açılış ve donanım kontrolleri
+
+GPT ile UEFI desteklenir. Eski (Legacy) BIOS desteği deneyseldir. Secure Boot desteği hazırlanıyor; bellek açılmazsa firmware ayarlarından Secure Boot’u kapat. Windows BitLocker kullanıyorsa ayar değiştirmeden önce kurtarma anahtarını hazır tut.
+
+Yavaş ya da kalitesiz bir bellek tüm sistemi yavaşlatır. Bilinen bir markanın USB 3.0 veya üstü belleğini seç ve yedek al.
+
+### Yazmadan önce doğrula
+
+```
+# Windows
+certutil -hashfile carryos.img SHA256
+# Linux
+sha256sum carryos.img
+# macOS
+shasum -a 256 carryos.img
+```
+
+Değer farklıysa yazma. Yanlış aygıt adı bilgisayarının diskini silebilir. Önce dosyalarını başka yere kopyala.
+
+Uygulama henüz kod imzalı değil. Bu önizleme yanlış alarm uyarıları gösterebilir; emin değilsen dur ve [uyarının metnini bildir](https://github.com/carryos/carryos.github.io/issues).
+
+### Hangi yazma aracı?
+
+- **CarryOS Writer**: varsayılan seçim. İmajı indirir, yazar ve doğrular; internet ve yönetici yetkisi gerekir.
+- **balenaEtcher ya da Rufus (DD modu)**: `carryos.img` dosyasını indirip açtıysan. Önce SHA-256’yı kendin kontrol et.
+- **dd**: aygıt adlarına hâkim Linux kullanıcıları için. Onay sormaz.
+
+---
+
+# İlk adımlar | CarryOS Linux
+URL: https://carryos.github.io/pages/tr/first-steps.html
+
+## İlk adımlar
+
+Sihirbazı bitirip MATE masaüstüne ulaştın. Önce şu dört şeyi yapmaya değer.
+
+### Ağa bağlan
+
+CarryOS NetworkManager kullanır; panelden Wi-Fi ağını seç ya da kablo tak. Yeni bir bilgisayarda şifre yeniden sorulabilir.
+
+### Sistemi güncelle
+
+Bir terminal açıp şunu çalıştır:
+
+```
+sudo apt update
+sudo apt upgrade
+```
+
+Bunu güvenilir bir bağlantıda yap ve paketler kurulurken belleği çekme.
+
+### Programlarını kur
+
+Kutudan hafif NetSurf tarayıcısı çıkar. Daha fazlasını apt ile kurabilirsin:
+
+```
+sudo apt install firefox-esr libreoffice
+```
+
+Programlar bellekte yer kaplar ve sonraki bilgisayarda da seninle kalır.
+
+### Belleği çıkarmadan önce kapat
+
+Bilgisayarı menüden kapat ve tamamen kapanmasını bekle. Çalışan belleği çekmek dosyalara zarar verebilir. Önemli dosyalarını düzenli yedekle.
+
+---
+
+# CarryOS'ta LUKS2 şifreleme | CarryOS Linux
+URL: https://carryos.github.io/pages/tr/encryption.html
+
+## CarryOS'ta LUKS2 şifreleme
+
+CarryOS ev dizinini LUKS2 ile şifreler. LUKS, Linux'ta disk şifreleme için yaygın kullanılan standarttır. Anahtar türetme için argon2id kullanılır; bu yöntem her şifre denemesini bellek ve işlem gücü açısından pahalı hâle getirerek kaba kuvvet saldırılarını yavaşlatır.
+
+### Neyi korur?
+
+Belleği kaybeder ya da çaldırırsan, kapalı durumdaki şifreli alandaki dosyalar şifre bilinmeden okunamaz. Belgelerin ve ayarların bu alanda durur.
+
+### Neyi korumaz?
+
+- Sistem açık ve kilit çözülmüşken çalışan zararlı yazılımlar dosyalarına erişebilir.
+- Güvenmediğin bir bilgisayarda donanımsal tuş kaydedici ya da değiştirilmiş firmware şifreni ele geçirebilir.
+- Belleğin şifrelenmemiş sistem bölümleri, ona fiziksel erişimi olan biri tarafından değiştirilebilir.
+- Bellek bozulursa şifreleme verini geri getirmez.
+
+### İyi bir şifre seç
+
+Birbiriyle ilgisiz birkaç kelimeden oluşan uzun bir parola, kısa ve karmaşık bir paroladan hem daha güçlü hem akılda daha kalıcı olabilir. Başka yerde kullandığın bir şifreyi seçme. Unutursan şifreli dosyalar açılamaz.
+
+### Yedek al
+
+USB bellekler bozulabilir ve kaybolabilir. Önemli dosyalarını düzenli olarak ikinci bir yere kopyala. İleri düzey kullanıcılar `cryptsetup luksHeaderBackup` ile şifreleme başlığını da yedekleyebilir; bu yedeği güvenli bir yerde sakla, dosya yedeğinin yerine geçmez.
+
+### Şifreli kalıcılık nasıl işler
+
+Ev dizinindeki dosyalar belleğe şifreli yazılır ve yeniden başlattıktan sonra da durur. Parola, sistem çalışırken onların kilidini açar. Sistem bölümleri şifreli değildir; özel dosyalarını ev dizini dışında tutma.
+
+### Parolanı unutursan
+
+Sıfırlama bağlantısı ya da arka kapı yoktur. LUKS başlık yedeği de yedeği aldığın sırada geçerli olan bir parola ister. Parola yoksa tek yol imajı yeniden yazmak (bellek silinir) ve dosyalarını kendi yedeğinden geri yüklemektir.
+
+---
+
+# USB'den açılmıyorsa: sorun giderme | CarryOS Linux
+URL: https://carryos.github.io/pages/tr/troubleshooting.html
+
+## USB'den açılmıyorsa: sorun giderme
+
+CarryOS önizleme aşamasında ve her donanımda çalışacağı garanti değil. Aşağıdakileri sırayla dene.
+
+### Boot menüsü açılmıyor
+
+Bilgisayarı tamamen kapatıp açarken üreticinin tuşuna art arda bas. Sık görülenler F12, F10, F9 ve Esc'tir; Intel Mac'lerde Option tuşudur. Windows'ta "Gelişmiş başlangıç" ekranındaki "Bir aygıt kullan" seçeneği de işe yarayabilir.
+
+### USB listede yok ya da hata veriyor
+
+- Başka bir USB girişi dene, araya hub koyma.
+- Secure Boot desteği henüz hazırlanıyor. Firmware ayarlarından kapatman gerekebilir. Windows'ta BitLocker kullanıyorsan önce kurtarma anahtarını not al.
+- Eski BIOS desteği deneysel; makinende UEFI seçeneği varsa onu kullan.
+- İmajın sağlama toplamını kontrol edip yeniden yaz.
+
+### Sistem yavaş
+
+Hız büyük ölçüde belleğe bağlıdır. USB 3.0 bir bellek ve mavi ya da "SS" işaretli bir giriş kullan.
+
+### Wi-Fi görünmüyor
+
+Bazı kablosuz kartlar ek sürücü ya da firmware ister. Önce kablolu bağlantı veya telefondan USB ile internet paylaşımı dene.
+
+### Hata bildirme
+
+[Issues sayfasında](https://github.com/carryos/carryos.github.io/issues) bilgisayarın modelini, CarryOS sürümünü ve hata metnini yaz.
+
+### Açılış yarıda kalıyor
+
+Boot menüsünde belleğin UEFI girişini seçtiğini kontrol et. “Security violation” uyarısı ya da hemen menüye dönmek genelde Secure Boot’a işaret eder. Ekran daha sonra donarsa bildirmeden önce son satırı not al.
+
+### Yavaş ya da arızalı bellek belirtileri
+
+Programlar açılırken uzun beklemeler, güncelleme sırasında donan masaüstü ve çok yavaş yazma belleği ya da portu düşündürür. Okuma hatası ya da başarısız doğrulama varsa önce dosyalarını kopyala, sonra belleği değiştir.
+
+### Sık yazma sorunları
+
+- Sürücü listede yok: CarryOS Writer yalnızca USB diskleri gösterir. Belleği yeniden tak ya da başka port dene.
+- İzin hatası: yazmak yönetici yetkisi ister (Linux’ta pkexec).
+- Doğrulama başarısız: yeniden yaz, olmazsa başka bellek dene.
+
+---
+
+# Sık sorulan sorular | CarryOS Linux
+URL: https://carryos.github.io/pages/tr/faq.html
+
+## Sık sorulan sorular
+
+**Bilgisayarımın diskine dokunur mu?**
+
+CarryOS USB'den çalışır ve ana diski kullanmak üzere tasarlanmadı. Yine de imajı yazarken doğru aygıtı seçtiğinden emin ol.
+
+**Ücretli mi?**
+
+Hayır. Site reklamla desteklenir.
+
+**Program kurabilir miyim?**
+
+Evet. Debian tabanlı olduğu için `sudo apt update` ardından `sudo apt install paket-adı` kullanabilirsin.
+
+**Hangi tarayıcı var?**
+
+Kutudan hafif NetSurf tarayıcısı çıkar. Modern web uygulamaları için daha kapsamlı bir tarayıcıyı apt ile kurabilirsin.
+
+**Günlük kullanıma hazır mı?**
+
+Henüz önizleme sürümü (v1.0). Tek kopyasını tutacağın önemli dosyalar için kullanma.
+
+**Parolamı unutursam ne olur?**
+
+Şifreli dosyalar açılamaz. İmajı yeniden yazmak belleği siler; bu yüzden ayrıca yedek tut.
+
+**Secure Boot ile çalışır mı?**
+
+Henüz değil. Destek hazırlanıyor; bellek açılmazsa Secure Boot’u kapat ve BitLocker kurtarma anahtarını hazır tut.
+
+**Yazma ya da doğrulama başarısız oldu. Ne yapmalıyım?**
+
+Belleği yeniden tak, başka USB portu dene ve tekrar yaz. İki kez olmazsa farklı bir bellek kullan.
+
+---
+
+# Sürüm notları | CarryOS Linux
+URL: https://carryos.github.io/pages/tr/changelog.html
+
+## CarryOS Linux: Sürüm notları
+
+Yalnızca doğrulanabilen bilgiler listelenir.
+
+### CarryOS 1.0
+
+26 Kasım 2026
+
+Önizleme: Debian 13 tabanı, MATE masaüstü, LUKS2 (argon2id) şifreli ev dizini, UEFI/GPT açılışı, deneysel eski BIOS.
+
+```
+SHA-256 a755a7b463d025f0faed40a79cb6482a3396b20e14a934df26928f4df46ab873
+```
+
+İndirme bildirimi (latest.json): sürüm 1.0, 15.032.385.536 bayt.
+
+### CarryOS Writer v1.2.0
+
+Yayın tarihi: 28 Aralık 2026
+
+İlk sürüm: 26 Kasım 2026
+
+`writer/carryos_writer.py`
+
+[![CarryOS 1.0’ı gösteren CarryOS Writer başlangıç ekranı](https://carryos.github.io/assets/img/carryos-writer.png)](https://carryos.github.io/assets/img/carryos-writer.png)
+
+CarryOS Writer v1.2.0 başlangıç ekranı.
+
+[![USB bellek seçimi](https://carryos.github.io/assets/img/carryos-writer-usb.png)](https://carryos.github.io/assets/img/carryos-writer-usb.png)
+
+USB bellek seçimi
+
+[![Yazma ilerlemesi](https://carryos.github.io/assets/img/carryos-writer-write.png)](https://carryos.github.io/assets/img/carryos-writer-write.png)
+
+Yazma ilerlemesi
+
+### Geliştirici notları
+
+CarryOS Writer yalnızca USB sürücüleri listeler, yalnızca https üzerinden indirir, imajı geçici imaj dosyası olmadan belleğe aktarır, ardından geri okuyup SHA-256 değerini karşılaştırır.
+
+---
+
+# CarryOS hakkında | CarryOS Linux
+URL: https://carryos.github.io/pages/tr/about.html
+
+## CarryOS hakkında
+
+CarryOS, kendi masaüstünü cebinde taşıma fikrinden yola çıkan bir Linux projesi. Debian 13 tabanı, MATE masaüstü ve LUKS2 ile şifrelenen ev dizinini tek bir USB bellekte birleştirir.
+
+### Proje durumu
+
+Şu an v1.0 önizleme aşamasında. UEFI temel hedef; eski BIOS desteği deneysel, Secure Boot desteği hazırlanıyor.
+
+### Kaynak kodu
+
+Proje [GitHub deposunda](https://github.com/carryos/carryos.github.io) geliştiriliyor. Lisans koşulları için depodaki LICENSE dosyasına bak.
+
+Proje MIT lisansıyla yayınlanır.
+
+---
+
+# İletişim | CarryOS Linux
+URL: https://carryos.github.io/pages/tr/contact.html
+
+## İletişim
+
+Hata bildirimi, öneri, içerik düzeltmesi ve gizlilikle ilgili sorular için [GitHub Issues](https://github.com/carryos/carryos.github.io/issues) sayfasında yeni bir kayıt aç. Kayıtlar herkese açıktır; şifre ya da kişisel bilgi paylaşma.
+
+Güvenlik açığı bildireceksen önce depodaki [güvenlik politikasını](https://github.com/carryos/carryos.github.io/security/policy) oku.
+
+Gizli güvenlik bildirimi için: erenakayd@gmail.com
+
+---
+
+# Gizlilik politikası | CarryOS Linux
+URL: https://carryos.github.io/pages/tr/privacy.html
+
+## Gizlilik politikası
+
+Son güncelleme: 1 Ocak 2027. Bu politika carryos.github.io web sitesi içindir.
+
+### Toplanan veriler
+
+Sitede üyelik ya da form yok. Site GitHub Pages üzerinde barınır; GitHub güvenlik amacıyla IP adresi gibi teknik kayıtlar tutabilir. Ziyaret sayıları için çerez kullanmayan GoatCounter hizmeti kullanılır. Dil tercihin tarayıcında saklanabilir.
+
+### Reklamlar ve çerezler
+
+Sitede Google AdSense kullanılır. Google'ın da aralarında bulunduğu üçüncü taraf sağlayıcılar, bu siteye ya da başka sitelere yaptığın önceki ziyaretlere göre reklam göstermek için çerez kullanır. Google'ın reklam çerezleri, Google ve iş ortaklarının bu ziyaretlere dayalı reklam sunmasını sağlar.
+
+Kişiselleştirilmiş reklamları [Google reklam ayarlarından](https://adssettings.google.com) kapatabilirsin. Diğer sağlayıcılar için [aboutads.info](https://www.aboutads.info) adresine bakabilirsin. Google'ın verileri nasıl kullandığı [burada](https://policies.google.com/technologies/partner-sites) anlatılır. Çerezleri tarayıcı ayarlarından da silebilir ya da engelleyebilirsin.
+
+### CarryOS Writer’da anonim kullanım istatistikleri
+
+Uygulamada varsayılan olarak işaretli bir “Send anonymous usage statistics” kutusu vardır. İşaretliyken GoatCounter’a şu sayaçlar gönderilir:
+
+- Olaylar: açıldı, başladı, bitti, iptal edildi, başarısız (genel hata kategorisiyle)
+- İşletim sistemi: Windows, Linux ya da macOS
+- USB boyut aralığı (ör. “32gb”), yalnızca başarılı yazmadan sonra
+
+Bu iletilere kullanıcı ya da bilgisayar adı, dosya yolu, sürücü adı, marka, seri numarası veya hata metni eklenmez. Her istekte uygulama sürümü ve rastgele bir belirteç bulunur; her web isteği gibi sunucuya IP adresinden ulaşır.
+
+“Açıldı” olayı, ilk pencere görünür görünmez, sen kutunun işaretini kaldırmadan önce gönderilir. Hiçbir şey gönderilmesin istiyorsan uygulamayı `--no-stats` ile başlat ya da `CARRYOS_NO_STATS=1` ayarla.
+
+### Hakların ve sorular
+
+Yaşadığın yerdeki yasalara (ör. KVKK, GDPR) göre verilerinle ilgili hakların olabilir. Sorular için [iletişim sayfasını](https://carryos.github.io/pages/tr/contact.html) kullan.
+
+Reklam ve onay: AEA (Almanya ve İspanya dahil), Birleşik Krallık ya da İsviçre’den giriyorsan Google reklam çerezleri için onay ister; reklamlar etkinken bu onay bir çerez onay iletisiyle (CMP) alınır. Diğer dış hizmetler: indirmeler GitHub ve archive.org üzerinden yapılır; bunlar IP adresini kaydedebilir.
+
+---
+
+# Kullanım koşulları | CarryOS Linux
+URL: https://carryos.github.io/pages/tr/terms.html
+
+## Kullanım koşulları
+
+CarryOS önizleme aşamasında bir yazılımdır ve olduğu gibi, garanti verilmeden sunulur. Veri kaybına karşı yedek almak ve imajı doğru aygıta yazmak senin sorumluluğundadır.
+
+Yazılımı yalnızca kullanma iznin olan bilgisayarlarda çalıştır. Kurum ya da okul bilgisayarlarında yöneticiden izin al.
+
+Yazılımın lisansı depodaki LICENSE dosyasında, üçüncü taraf bileşenlerin lisansları ise kendi paketlerinde belirtilir. Dış bağlantıların içeriğinden o siteler sorumludur.
